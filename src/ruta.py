@@ -1,5 +1,7 @@
 """Solución reproducible para la primera entrega del proyecto ADAG 3."""
 
+from __future__ import annotations
+
 from dataclasses import dataclass
 from itertools import combinations
 from typing import Iterable, Sequence
@@ -26,6 +28,12 @@ class DagStage:
     duration: int
     cost: int
     reduction: int
+
+
+@dataclass(frozen=True)
+class _AuditPath:
+    interaction_index: int
+    previous: _AuditPath | None
 
 
 def _validate_stage(stage: Stage) -> None:
@@ -233,17 +241,25 @@ def audit_weighted_exact(
     ordered_risks = sorted(universe)
     positions = {risk: index for index, risk in enumerate(ordered_risks)}
     full_mask = (1 << len(ordered_risks)) - 1
-    states: dict[int, tuple[int, tuple[int, ...]]] = {0: (0, ())}
+    states: dict[int, tuple[int, _AuditPath | None]] = {0: (0, None)}
     for index, item in enumerate(candidates):
         item_mask = sum(1 << positions[risk] for risk in item.risks if risk in positions)
-        for mask, (cost, selected_indexes) in list(states.items()):
+        for mask, (cost, path) in list(states.items()):
             new_mask = mask | item_mask
-            new_value = (cost + item.cost, selected_indexes + (index,))
-            if new_mask not in states or new_value < states[new_mask]:
-                states[new_mask] = new_value
+            new_cost = cost + item.cost
+            if new_mask not in states or new_cost < states[new_mask][0]:
+                states[new_mask] = (
+                    new_cost,
+                    _AuditPath(index, path),
+                )
     if full_mask not in states:
         return {"selected": [], "covered": set(), "total_cost": 0, "feasible": False}
-    best_cost, indexes = states[full_mask]
+    best_cost, path = states[full_mask]
+    indexes = []
+    while path is not None:
+        indexes.append(path.interaction_index)
+        path = path.previous
+    indexes.reverse()
     selected = [candidates[i] for i in indexes]
     return {
         "selected": selected,

@@ -1,7 +1,7 @@
 ﻿{
   "name": "entrada_G3_mochila_20_nodos",
   "source": "entrada_G3_mochila_20_nodos.json",
-  "elapsed_seconds": 0.014286500000025626,
+  "elapsed_seconds": 0.018086699998093536,
   "acceleration": {
     "selected": [
       "E02",
@@ -11932,10 +11932,10 @@
     "feasible": true,
     "audit": {
       "selected": [
-        "E01_parcial",
+        "E07_completa",
+        "E17_completa",
         "E18_completa",
-        "E19_completa",
-        "E20_completa"
+        "E19_parcial"
       ],
       "covered": [
         "R01",

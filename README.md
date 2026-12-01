@@ -42,7 +42,8 @@ python scripts/benchmark.py --output resultados/benchmark.csv
 Para ejecutar un caso JSON:
 
 ```powershell
-python scripts/run_case.py data/casos_profesora/caso_01.json
+python scripts/run_case.py data/casos_profesora/caso_01.json |
+  Set-Content -Encoding utf8 resultados/caso_01.json
 ```
 
 La salida incluye el resultado y la traza exigida por la guía: estados de programación dinámica, etapas aceleradas, costos, ganancias marginales y cobertura de auditoría.
@@ -73,7 +74,8 @@ suministrado para probar el algoritmo. Acepta el formato específico de la
 entrada y se puede reproducir con:
 
 ```powershell
-python scripts/run_case.py entrada_G3_mochila_20_nodos.json > resultados/entrada_G3_mochila_20_nodos.json
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json |
+  Set-Content -Encoding utf8 resultados/entrada_G3_mochila_20_nodos.json
 ```
 
 La evidencia generada está en `resultados/entrada_G3_mochila_20_nodos.json`.
@@ -98,11 +100,13 @@ python scripts/generate_summary.py entrada_G3_mochila_20_nodos.json `
   "interactions": [
     {"name": "I1", "risks": ["sesgo", "datos"], "cost": 3}
   ],
-  "risk_weights": {"sesgo": 2, "datos": 5, "formato": 1}
+  "combined_budget": 12
 }
 ```
 
-`cost` en las interacciones se usa para la variante ponderada. La primera parte usa `budget`, `stages[].cost` y `stages[].reduction`.
+`cost` en las interacciones se usa para la variante ponderada y el presupuesto
+conjunto; la primera parte usa `budget`, `stages[].cost` y
+`stages[].reduction`.
 
 ## Estructura
 

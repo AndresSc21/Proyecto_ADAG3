@@ -11,48 +11,89 @@
 
 ### 2.1 Aceleración de la cadena
 
-La entrada contiene `n` etapas en serie, un presupuesto entero `B` y, para cada
-etapa `i`, una duración normal `t_i`, un costo `c_i` y una reducción `d_i`.
-Se exige `0 <= d_i <= t_i` y `c_i >= 0`.
+La entrada contiene `n` etapas en serie, un presupuesto entero no negativo `B`
+y, para cada etapa `i`, una duración normal `t_i`, un costo `c_i` y una
+reducción `d_i`. Todos son enteros no negativos y `0 <= d_i <= t_i`.
 
-La salida es un subconjunto `S` de etapas tal que
+La salida es un subconjunto `A ⊆ {1,...,n}` de etapas aceleradas que cumple
 
-`sum(c_i, i en S) <= B`
+`Σ(i∈A) c_i <= B`
 
-y que minimiza la duración final:
+y minimiza la duración total de la cadena:
 
-`T_final = sum(t_i) - sum(d_i, i en S)`.
+`T(A) = Σ(i=1..n) t_i - Σ(i∈A) d_i`.
 
-Como `sum(t_i)` es constante, esto equivale a maximizar
-`sum(d_i, i en S)` sujeto al presupuesto. Por tanto, es exactamente Mochila
-0/1, con peso `c_i` y valor `d_i`.
+Como la suma de las duraciones normales es constante, esto equivale a maximizar
+`Σ(i∈A) d_i` sujeto al presupuesto. Cada etapa se puede acelerar como máximo
+una vez, por lo que corresponde a Mochila 0/1 con peso `c_i` y valor `d_i`.
+
+**Tamaño de la entrada.** En la representación binaria, además de los `n`
+registros de etapas, el tamaño depende de los bits necesarios para representar
+`B`, `t_i`, `c_i` y `d_i`; en la versión de decisión también se codifica `D`.
+Por ello, el tamaño no se mide solo por `n`. La DP se indexa por valores
+enteros hasta `B`, por lo que su tiempo es pseudo-polinomial.
+
+**Versión de decisión (ACELERACIÓN-DEC).** Además de las etapas y `B`, se da un
+umbral entero `D`. Se pregunta si existe `A ⊆ {1,...,n}` tal que
+`Σ(i∈A)c_i <= B` y `Σ(i=1..n)t_i - Σ(i∈A)d_i <= D`.
 
 ### 2.2 Cobertura de auditoría
 
-La entrada contiene `n` interacciones candidatas, un universo de `r` categorías
-de riesgo y un subconjunto `R_j` para cada interacción `j`. La salida es el
-menor conjunto de interacciones cuya unión cubra el universo:
+La entrada contiene un universo `U` de `r` categorías de riesgo, `n`
+interacciones candidatas y, para cada interacción `j`, el subconjunto
+`R_j ⊆ U` que cubre. La salida es un conjunto de índices `J` de cardinalidad
+mínima cuya unión cubre el universo:
 
-`union(R_j, j en S) = U`.
+`⋃(j∈J) R_j = U`, minimizando `|J|`.
+
+**Representación y tamaño.** Con listas explícitas dispersas, sea
+`q = Σ(j=1..n)|R_j|` el número total de incidencias interacción-riesgo. Si
+los riesgos se codifican con índices de `1` a `r`, la incidencia ocupa
+`O(q log(r+1))` bits, más `O(n+r)` para delimitar las listas y el universo.
+La versión de decisión agrega `O(log(k+1))` bits para el límite `k`. Una matriz
+de incidencia densa ocupa `O(nr)` bits. Por ello, `n` y `r` no describen por sí
+solos el tamaño: también importa cuántas categorías contiene cada `R_j`.
+
+Antes de ejecutar la cobertura se comprueba la factibilidad:
+`⋃(j=1..n)R_j = U`. Con matriz densa esta comprobación cuesta `O(nr)`; con
+listas dispersas cuesta `O(q+r)`. Si falla, la instancia se informa como
+inviable.
+
+**Versión de decisión (AUDITORÍA-DEC).** Se recibe además un entero `k` y se
+pregunta si existe `J ⊆ {1,...,n}` con `|J| <= k` y
+`⋃(j∈J)R_j = U`. La versión de optimización busca minimizar `|J|`; la versión
+de decisión permite expresar formalmente su NP-completitud.
 
 La implementación base usa el algoritmo voraz que elige, en cada iteración, la
-interacción que cubre más riesgos aún no cubiertos. Si no existe una cobertura,
-lo informa explícitamente.
+interacción que cubre más riesgos todavía no cubiertos. Optimiza la cantidad
+de interacciones, no el costo; si no existe una cobertura, lo informa
+explícitamente.
 
 ## 3. Prueba de NP-dureza
 
 ### 3.1 Aceleración: reducción desde Mochila 0/1
 
-Sea una instancia de Mochila 0/1 con objetos `(w_i, v_i)`, capacidad `B` y
-objetivo maximizar el valor. Construimos una instancia de aceleración con una
-etapa por objeto:
+Sea una instancia de decisión de Mochila 0/1 con objetos `(w_i, v_i)`,
+capacidad `W` y umbral de valor `V`: se pregunta si existe un subconjunto `S`
+tal que `Σ(i∈S)w_i <= W` y `Σ(i∈S)v_i >= V`. Construimos una instancia de
+ACELERACIÓN-DEC con una etapa por objeto:
 
-`c_i = w_i`, `d_i = v_i`, y `t_i = v_i` (o cualquier duración al menos `v_i`).
+`c_i = w_i`, `d_i = v_i`, `t_i = v_i`, `B = W` y
+`D = Σ(i=1..n)v_i - V`.
 
-La transformación es polinomial y conserva exactamente la restricción de peso y
-la función objetivo. Un subconjunto de objetos de valor al menos `V` corresponde
-a un subconjunto de etapas con reducción al menos `V`, y viceversa. Como
-Mochila 0/1 es NP-difícil, la decisión de aceleración también lo es.
+Podemos restringir la entrada de Mochila a `V <= Σ_i v_i` sin pérdida de
+NP-dureza: si no se cumple, la respuesta es trivialmente no. Así `D` es
+no negativo.
+
+Para cualquier selección `A`, su duración final es
+`Σ_i v_i - Σ(i∈A)v_i`. Por tanto, `T(A) <= D` si y solo si
+`Σ(i∈A)v_i >= V`; la restricción de presupuesto también se conserva porque
+`c_i=w_i` y `B=W`. Así, la respuesta de Mochila es sí si y solo si la respuesta
+de ACELERACIÓN-DEC es sí. La construcción requiere tiempo polinomial en el
+tamaño binario de la instancia. ACELERACIÓN-DEC pertenece a NP porque una
+selección se verifica sumando costos y duraciones en tiempo polinomial. Como
+Mochila 0/1 es NP-completo en su versión de decisión, la versión de decisión
+de aceleración es NP-completa y el problema de optimización es NP-difícil.
 
 La programación dinámica entregada es exacta, pero pseudo-polinomial: depende
 del valor numérico `B`, no solo de la cantidad de bits usada para representarlo.
@@ -75,9 +116,10 @@ tiene al menos uno de sus extremos en `C`. En sentido contrario, si un conjunto
 de a lo sumo `k` interacciones cubre todas las categorías, los vértices
 correspondientes forman una cobertura de vértices: cada arista fue cubierta por
 al menos uno de sus extremos. La transformación solo enumera vértices, aristas
-y adyacencias, así que es polinomial. Por lo tanto, la versión de decisión de
-auditoría es NP-difícil; además pertenece a NP porque una selección se verifica
-recorriendo las categorías.
+y adyacencias, así que es polinomial. Por lo tanto, AUDITORÍA-DEC es NP-difícil.
+Además pertenece a NP porque una selección de a lo sumo `k` interacciones es
+un certificado verificable en tiempo polinomial; por tanto, AUDITORÍA-DEC es
+NP-completo.
 
 La formulación también es una instancia de Set Cover, por lo que se puede
 aplicar la garantía del voraz: si `OPT` es el número mínimo de interacciones,
@@ -107,19 +149,23 @@ Si `B` se representa en `L` bits, puede ser tan grande como `2^L`; por eso
 
 ### 4.2 Voraz de auditoría
 
-En cada iteración se revisan las interacciones restantes y se calcula su
-cobertura marginal. Como puede haber hasta `r` iteraciones, y una comparación
-puede inspeccionar hasta `r` categorías:
-
-- Tiempo: `O(n r^2)` en el peor caso.
-- Memoria: `O(nr)` si se cuenta la representación explícita de los conjuntos.
+Cada elección toma una interacción distinta y cubre al menos un riesgo nuevo;
+por tanto, se realizan como máximo `min(n,r)` elecciones. En cada iteración se
+evalúan hasta `n` interacciones y cada cobertura marginal inspecciona hasta `r`
+riesgos. El tiempo es `O(nr min(n,r))`, que en el peor caso se expresa como
+`O(nr²)`. La representación densa de los conjuntos ocupa `O(nr)` bits; con
+listas dispersas, el almacenamiento es proporcional a las incidencias `q`.
 
 Para Set Cover, el algoritmo voraz tiene garantía `H_d`, donde
 `H_d = 1 + 1/2 + ... + 1/d <= 1 + ln(d)`. Como `d <= r`, también
 `H_d <= H_r`. Por tanto, si `OPT` es el número mínimo de interacciones, la
 solución voraz tiene tamaño a lo sumo `H_d OPT`.
-La variante ponderada usa la razón costo/cobertura marginal y mantiene la
-garantía clásica de Set Cover ponderado bajo los mismos supuestos.
+La garantía se atribuye a Johnson (1974) para la variante no ponderada y
+Chvátal (1979) para la cobertura ponderada. La variante ponderada elige la
+menor razón costo/riesgos nuevos y conserva la cota armónica en función del
+tamaño máximo de un conjunto. Para aplicar el teorema ponderado se asumen
+costos positivos; las interacciones de costo cero se pueden seleccionar primero
+sin costo.
 
 ### 4.3 Comparación empírica
 
@@ -138,8 +184,10 @@ La combinación simultánea de aceleración y auditoría usa un presupuesto úni
 primero calcula la cobertura ponderada de costo mínimo mediante programación
 dinámica sobre máscaras de riesgos y luego ejecuta la mochila con el
 presupuesto restante. Si `m` es el número de interacciones y `r` el número de
-riesgos, la cobertura exacta usa `O(m 2^r)` tiempo y `O(2^r)` memoria. La
-mochila restante usa `O(nB')`, donde `B'` es el presupuesto después de auditar.
+riesgos, la cobertura exacta usa `O(m 2^r)` tiempo y `O(m 2^r)` memoria en el
+peor caso al conservar enlaces de reconstrucción; la tabla de costos tiene
+`O(2^r)` estados. La mochila restante usa `O(nB')`, donde `B'` es el
+presupuesto después de auditar.
 Esto produce la solución exacta cuando el número de riesgos permite manejar las
 máscaras.
 
@@ -157,7 +205,8 @@ La carpeta `tests/` contiene pruebas automatizadas para:
 - optimalidad y respeto del presupuesto;
 - cobertura completa;
 - detección de cobertura imposible;
-- selección de la variante ponderada.
+- selección de la variante ponderada;
+- verificación de factibilidad de la unión de riesgos;
 - presupuesto conjunto de auditoría y aceleración;
 - solución exacta y heurística para DAG;
 - comparación del voraz con el óptimo por fuerza bruta.
@@ -188,8 +237,8 @@ El caso de ejemplo suministrado para el grupo está en
 - solución DAG exacta de duración `446` y heurística DAG de duración `447`.
 
 La tabla legible está en
-`resultados/entrada_G3_mochila_20_nodos_resumen.md` y la traza completa de
-1.460 estados DP en `resultados/entrada_G3_mochila_20_nodos.json`.
+`resultados/entrada_G3_mochila_20_nodos_resumen.md` y la traza completa en
+`resultados/entrada_G3_mochila_20_nodos.json`.
 
 ### 7.1 Tabla resumen para la entrega
 
@@ -198,27 +247,29 @@ La tabla legible está en
 | Aceleración | E02, E03, E04, E06, E08, E12 | 72 | 55 | 446 | Sí |
 | Auditoría voraz | E18_completa, E19_completa, E20_completa, E01_parcial | 24 | — | — | Sí |
 | Auditoría ponderada | E01_parcial, E12_completa, E13_completa, E18_parcial, E11_completa | 25 | — | — | Sí |
-| Presupuesto conjunto | Auditoría: E01_parcial, E18_completa, E19_completa, E20_completa; aceleración: E03, E04, E06, E08, E12, E16 | 100 | 58 | 443 | Sí |
+| Presupuesto conjunto | Auditoría: E07_completa, E17_completa, E18_completa, E19_parcial; aceleración: E03, E04, E06, E08, E12, E16 | 100 | 58 | 443 | Sí |
 
-El tiempo medido fue aproximadamente `0.012460` segundos y se registraron
-1.460 estados de programación dinámica. La traza completa se entrega en el
+El tiempo medido en la ejecución guardada fue `0.018087` segundos. La traza de
+la aceleración independiente contiene 1.460 celdas (`20 × 73`); la salida
+también guarda la traza de la aceleración con presupuesto sobrante en la
+sección conjunta. El cronómetro de
+`run_case.py` usa `time.perf_counter()` y mide las llamadas a aceleración,
+auditoría voraz, auditoría ponderada y presupuesto conjunto. Excluye la lectura
+y normalización del archivo, la serialización JSON y los cálculos DAG. El tiempo
+depende del equipo y de la ejecución; no se interpreta como una cota teórica.
+La traza completa se entrega en el
 repositorio porque ocuparía muchas páginas en el informe PDF.
 
-Los datos privados de la profesora no se incluyen en el repositorio. La
-profesora puede probarlos con el mismo adaptador, sin modificar la lógica:
+Los datos privados de la profesora no se distribuyen en el repositorio. El
+adaptador puede procesar entradas de evaluación que respeten el contrato del
+manual; la evidencia de este informe corresponde al caso de ejemplo citado
+arriba.
 
-1. salida;
-2. tiempo;
-3. traza de estados y decisiones DP;
-4. etapas aceleradas y costo;
-5. selección de auditoría y ganancias marginales;
-6. verificación de cobertura;
-7. resultado de la variante ponderada.
+## 8. Referencias
 
-1. salida;
-2. tiempo;
-3. traza de estados y decisiones DP;
-4. etapas aceleradas y costo;
-5. selección de auditoría y ganancias marginales;
-6. verificación de cobertura;
-7. resultado de la variante ponderada.
+- Chvátal, V. (1979). “A greedy heuristic for the set-covering problem”.
+  *Mathematics of Operations Research*, 4(3), 233–235.
+  https://doi.org/10.1287/moor.4.3.233
+- Johnson, D. S. (1974). “Approximation algorithms for combinatorial problems”.
+  *Journal of Computer and System Sciences*, 9(3), 256–278.
+  https://doi.org/10.1016/S0022-0000(74)80044-9
