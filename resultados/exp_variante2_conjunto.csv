@@ -1,0 +1,6 @@
+instance,n_stages,B_total,a_star,a_greedy,excess_cost,reduction_exact,reduction_with_greedy,reduction_loss
+1,8,36,10,12,2,20,20,0
+2,10,43,13,13,0,43,43,0
+3,12,53,13,17,4,73,70,3
+4,14,61,19,19,0,60,60,0
+5,16,64,16,16,0,78,78,0

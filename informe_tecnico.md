@@ -1,10 +1,11 @@
-# Informe técnico — Primera entrega
+# Informe técnico — Entrega final
 
 ## 1. Identificación
 
 **Proyecto:** Proyecto_ADAG3 — Ruta: aceleración bajo presupuesto y cobertura de auditoría
-**Grupo:** G3
-**Integrantes:** Andres Felipe Salazar y Manuel Alejandro Hurtado
+**Integrantes:** 
+Andres Felipe Salazar - Grupo 3
+Manuel Alejandro Hurtado - Grupo 1
 **Implementación:** Python 3.10+
 
 ## 2. Formalización del problema
@@ -180,23 +181,41 @@ La variante ponderada por costo elige la interacción que minimiza:
 
 `costo(interacción) / cantidad de riesgos nuevos cubiertos`.
 
-La combinación simultánea de aceleración y auditoría usa un presupuesto único:
-primero calcula la cobertura ponderada de costo mínimo mediante programación
+La combinación simultánea de aceleración y auditoría usa un presupuesto único `B`:
+primero calcula la cobertura ponderada de costo mínimo `a*` mediante programación
 dinámica sobre máscaras de riesgos y luego ejecuta la mochila con el
-presupuesto restante. Si `m` es el número de interacciones y `r` el número de
+presupuesto restante `B - a*`. Si `m` es el número de interacciones y `r` el número de
 riesgos, la cobertura exacta usa `O(m 2^r)` tiempo y `O(m 2^r)` memoria en el
 peor caso al conservar enlaces de reconstrucción; la tabla de costos tiene
-`O(2^r)` estados. La mochila restante usa `O(nB')`, donde `B'` es el
-presupuesto después de auditar.
-Esto produce la solución exacta cuando el número de riesgos permite manejar las
-máscaras.
+`O(2^r)` estados. La mochila restante usa `O(n(B - a*))`.
+
+Si en lugar de la cobertura óptima `a*` se utiliza el voraz ponderado, se obtiene
+una solución factible cuyo costo de auditoría `a_voraz` cumple `a_voraz <= H(d) * a*`.
+El exceso de costo `Δa = a_voraz - a*` reduce el presupuesto disponible para acelerar
+a `B - a_voraz`. Como la última fila `DP[n][0..B]` de la tabla de programación
+dinámica ya almacena la máxima reducción de tiempo para todo presupuesto posible,
+la pérdida exacta de reducción debida al exceso del voraz es:
+
+`ΔR = DP[n][B - a*] - DP[n][B - a_voraz]`.
 
 Para un DAG, `critical_path_duration` calcula la ruta crítica por orden
-topológico en `O(n+m)`. `dag_exact` enumera subconjuntos en
+topológico en `O(n+m)`. **Deducción de `T(n, m) = O(n + m)`:**
+1. Calcular los grados de entrada (`in_degree`) de los `n` nodos toma `O(n + m)`
+   al recorrer cada nodo y cada arista una vez.
+2. El algoritmo de Kahn para obtener el orden topológico encola cada nodo una sola
+   vez y relaja cada arista exactamente una vez: `O(n + m)`.
+3. La programación dinámica sobre el orden topológico inicializa `dist[u] = t_u`
+   en `O(n)` y, para cada nodo `u` en orden, actualiza `dist[v] = max(dist[v], dist[u] + t_v)`
+   para cada arista saliente `(u, v)`, inspeccionando cada arista una vez: `O(n + m)`.
+4. La reconstrucción del camino crítico recorre los predecesores en `O(n)`.
+En suma, `T(n, m) = O(n + m)`.
+
+El problema de decidir qué etapas acelerar en un DAG (compromiso tiempo-costo
+discreto) es fuertemente NP-difícil (De et al., 1997), por lo que la DP
+pseudo-polinomial no se extiende. `dag_exact` enumera subconjuntos en
 `O(2^n(n+m))`, mientras `dag_greedy` recalcula la ruta crítica y selecciona la
-mejor razón reducción/costo entre las etapas críticas disponibles. La
-heurística tiene costo `O(n(n+m))` y se reporta junto con la solución exacta
-para instancias pequeñas.
+mejor razón reducción/costo entre las etapas críticas disponibles, con costo
+`O(n(n+m))`.
 
 ## 6. Validación inicial
 
@@ -216,10 +235,27 @@ contraejemplo reproducible: con presupuesto 6 y aristas `S0 -> S2` y
 `S1 -> S2`, la solución exacta selecciona `S2` y obtiene duración 6, mientras
 la heurística selecciona `S0` y `S1` y obtiene duración 10.
 
-`scripts/benchmark.py` genera seis tamaños (`n = 10, 20, 40, 80, 120, 160`)
-con semilla fija y guarda tiempos en CSV. La gráfica final debe elaborarse a
-partir de esos datos y contrastarse con `nB`, no solo con `n`, porque esa es la
-variable teórica de la programación dinámica.
+`scripts/run_experiments.py` ejecuta la validación experimental completa con
+semillas fijas, genera los CSV en `resultados/` y las gráficas en
+`resultados/graficas/` comparando el crecimiento medido contra el teórico:
+
+1. **Parte 1 (`exp_parte1_dp.csv`, `parte1_dp_complejidad.png`):** para
+   `n ∈ {20, 40, 80, 120, 160, 220}` con `B = 6n` (`n·B` entre `2.400` y
+   `290.400`), el tiempo medido crece de `0.0187 s` a `0.2488 s`, siguiendo
+   linealmente la referencia teórica `O(n · B)`.
+2. **Parte 2 (`exp_parte2_auditoria.csv`, `parte2_auditoria_complejidad.png`):**
+   para `n ∈ {20, 40, 80, 120, 160, 220}` y `r = n/2`, el tiempo del voraz
+   no ponderado (`0.00010 s` a `0.00198 s`) y ponderado (`0.00012 s` a
+   `0.00490 s`) se mantiene acotado por el crecimiento `O(n · r · min(n, r))`.
+3. **Variante 2 (`exp_variante2_conjunto.csv`, `variante2_presupuesto_conjunto.png`):**
+   en cinco instancias sintéticas se observa que cuando el voraz iguala a `a*`
+   no hay pérdida (`ΔR = 0`), mientras que en la instancia 3 (`n = 12, B = 53`),
+   el exceso `a_voraz - a* = 17 - 13 = 4` produce una pérdida de `ΔR = 3`
+   unidades de reducción (`73` vs `70`).
+4. **Variante 3 (`exp_variante3_dag.csv`, `variante3_dag_tiempos.png`):** para
+   `n ∈ {4, 6, 8, 10, 12, 14}`, `dag_exact` crece exponencialmente de
+   `0.00016 s` a `0.2177 s`, mientras `dag_greedy` permanece por debajo de
+   `0.001 s` (con un gap de `4` unidades en `n = 12`).
 
 ## 7. Evidencia reproducible
 
@@ -270,6 +306,9 @@ arriba.
 - Chvátal, V. (1979). “A greedy heuristic for the set-covering problem”.
   *Mathematics of Operations Research*, 4(3), 233–235.
   https://doi.org/10.1287/moor.4.3.233
+- De, P., Dunne, E. J., Ghosh, J. B., & Wells, C. E. (1997). “Complexity of the
+  discrete time-cost tradeoff problem for project networks”. *Operations
+  Research*, 45(2), 302–306. https://doi.org/10.1287/opre.45.2.302
 - Johnson, D. S. (1974). “Approximation algorithms for combinatorial problems”.
   *Journal of Computer and System Sciences*, 9(3), 256–278.
   https://doi.org/10.1016/S0022-0000(74)80044-9
