@@ -2,10 +2,12 @@
 
 ## Instalación
 
-No hay dependencias externas. Se recomienda Python 3.10 o superior:
+La solución base y las pruebas usan solo la biblioteca estándar. Para generar
+las gráficas de los experimentos, instala `matplotlib`:
 
 ```powershell
 python --version
+python -m pip install -r requirements.txt
 ```
 
 ## Pruebas
@@ -125,10 +127,11 @@ La raíz del objeto de salida incluye:
   `combined_budget_respected`, `audit_covers_all_risks` y
   `weighted_audit_covers_all_risks`.
 - `dag` (solo si se proporciona `edges`): resultados `exact` y `greedy`, cada
-  uno con `selected`, `total_cost`, `duration` y `complexity`; la solución
-  exacta incluye `feasible` y la heurística incluye `trace`. Cada paso de la
-  traza heurística contiene `stage`, `cost`, `duration_before` y
-  `duration_after`.
+  uno con `selected`, `total_cost`, `duration`, `critical_path` y `complexity`;
+  la solución exacta incluye `feasible` y la heurística incluye `trace`. Cada
+  paso de la traza heurística contiene `stage`, `cost`, la `critical_path`
+  considerada y las duraciones antes y después de la elección. Entre varias
+  rutas críticas de igual duración se usa la lexicográficamente menor.
 
 Cada elemento de `acceleration.trace` corresponde a una pareja etapa/presupuesto
 y contiene:
@@ -190,8 +193,10 @@ ponderada exacta y usa el presupuesto sobrante para acelerar.
 `validate_greedy.py` compara el número de interacciones del voraz con el
 óptimo por fuerza bruta en instancias pequeñas. La enumeración es evidencia
 experimental, no un algoritmo para casos grandes.
-`validate_dag.py` muestra un contraejemplo reproducible donde la heurística DAG
-no alcanza la solución exacta.
+`validate_dag.py` valida el control obligatorio de G3 (`B = 4`, aristas
+`A→B, A→C, B→C, C→D`) y muestra además un contraejemplo reproducible donde la
+heurística DAG no alcanza la solución exacta. `run_experiments.py` genera las
+mediciones con semillas fijas y requiere `matplotlib`.
 
 ## Limitaciones conocidas
 

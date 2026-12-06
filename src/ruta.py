@@ -350,10 +350,12 @@ def _validate_dag(stages: Sequence[DagStage], edges: Sequence[tuple[str, str]]) 
             raise ValueError(f"La reducción excede la duración en {stage.name}.")
 
 
-def critical_path_duration(
-    stages: Sequence[DagStage], edges: Sequence[tuple[str, str]], accelerated: set[str]
-) -> int:
-    """Calcula la duración de un DAG mediante orden topológico."""
+def _critical_path(
+    stages: Sequence[DagStage],
+    edges: Sequence[tuple[str, str]],
+    accelerated: set[str],
+) -> tuple[int, list[str]]:
+    """Devuelve la duración máxima y la ruta crítica lexicográficamente menor."""
     _validate_dag(stages, edges)
     names = {stage.name for stage in stages}
     outgoing = {name: [] for name in names}
@@ -362,47 +364,14 @@ def critical_path_duration(
         outgoing[source].append(target)
         indegree[target] += 1
     queue = deque(name for name, degree in indegree.items() if degree == 0)
-    distance = {name: 0 for name in names}
-    by_name = {stage.name: stage for stage in stages}
-    visited = 0
-    while queue:
-        current = queue.popleft()
-        visited += 1
-        duration = by_name[current].duration - (
-            by_name[current].reduction if current in accelerated else 0
-        )
-        distance[current] += duration
-        for target in outgoing[current]:
-            distance[target] = max(distance[target], distance[current])
-            indegree[target] -= 1
-            if indegree[target] == 0:
-                queue.append(target)
-    if visited != len(stages):
-        raise ValueError("El grafo de etapas contiene un ciclo.")
-    return max(distance.values(), default=0)
-
-
-def _critical_path_nodes(
-    stages: Sequence[DagStage], edges: Sequence[tuple[str, str]], accelerated: set[str]
-) -> set[str]:
-    _validate_dag(stages, edges)
-    names = {stage.name for stage in stages}
-    outgoing = {name: [] for name in names}
-    incoming = {name: [] for name in names}
-    indegree = {name: 0 for name in names}
-    for source, target in edges:
-        outgoing[source].append(target)
-        incoming[target].append(source)
-        indegree[target] += 1
     order: list[str] = []
-    queue = deque(name for name, degree in indegree.items() if degree == 0)
     while queue:
         current = queue.popleft()
-        order.append(current)
         for target in outgoing[current]:
             indegree[target] -= 1
             if indegree[target] == 0:
                 queue.append(target)
+        order.append(current)
     if len(order) != len(stages):
         raise ValueError("El grafo de etapas contiene un ciclo.")
     by_name = {stage.name: stage for stage in stages}
@@ -411,19 +380,35 @@ def _critical_path_nodes(
         - (by_name[name].reduction if name in accelerated else 0)
         for name in names
     }
-    forward = {name: 0 for name in names}
-    for name in order:
-        forward[name] += duration[name]
-        for target in outgoing[name]:
-            forward[target] = max(forward[target], forward[name])
-    backward = {name: 0 for name in names}
+    longest_from: dict[str, int] = {}
     for name in reversed(order):
-        for target in outgoing[name]:
-            backward[name] = max(backward[name], backward[target] + duration[target])
-    longest = max(forward.values(), default=0)
-    return {
-        name for name in names if forward[name] + backward[name] == longest
-    }
+        longest_from[name] = duration[name] + max(
+            (longest_from[target] for target in outgoing[name]), default=0
+        )
+    longest = max(longest_from.values(), default=0)
+    if not names:
+        return 0, []
+
+    current = min(name for name in names if longest_from[name] == longest)
+    path = [current]
+    path_duration = duration[current]
+    while path_duration < longest:
+        next_stage = min(
+            target
+            for target in outgoing[current]
+            if path_duration + longest_from[target] == longest
+        )
+        path.append(next_stage)
+        path_duration += duration[next_stage]
+        current = next_stage
+    return longest, path
+
+
+def critical_path_duration(
+    stages: Sequence[DagStage], edges: Sequence[tuple[str, str]], accelerated: set[str]
+) -> int:
+    """Calcula la duración de la ruta crítica de un DAG."""
+    return _critical_path(stages, edges, accelerated)[0]
 
 
 def dag_exact(
@@ -450,6 +435,7 @@ def dag_exact(
         "selected": list(best[2]),
         "total_cost": best[1],
         "duration": best[0],
+        "critical_path": _critical_path(stages, edges, set(best[2]))[1],
         "feasible": True,
         "complexity": f"O(2^{len(stages)}*({len(stages)}+{len(edges)}))",
     }
@@ -466,12 +452,11 @@ def dag_greedy(
     remaining = budget
     trace = []
     while True:
-        current_duration = critical_path_duration(stages, edges, selected)
-        critical = _critical_path_nodes(stages, edges, selected)
+        current_duration, critical_path = _critical_path(stages, edges, selected)
         candidates = [
             stage
             for stage in stages
-            if stage.name in critical and stage.name not in selected
+            if stage.name in critical_path and stage.name not in selected
         ]
         candidates = [stage for stage in candidates if stage.cost <= remaining]
         if not candidates:
@@ -492,14 +477,17 @@ def dag_greedy(
             {
                 "stage": best.name,
                 "cost": best.cost,
+                "critical_path": critical_path,
                 "duration_before": current_duration,
                 "duration_after": new_duration,
             }
         )
+    final_duration, final_path = _critical_path(stages, edges, selected)
     return {
         "selected": sorted(selected),
         "total_cost": budget - remaining,
-        "duration": critical_path_duration(stages, edges, selected),
+        "duration": final_duration,
+        "critical_path": final_path,
         "trace": trace,
         "complexity": f"O({len(stages)}*({len(stages)}+{len(edges)}))",
     }

@@ -98,18 +98,31 @@ class RutaTests(unittest.TestCase):
 
     def test_g3_mandatory_dag_control(self):
         stages = [
-            Stage("A", 10, 10, 2),
-            Stage("B", 10, 4, 5),
-            Stage("C", 12, 10, 12),
-            Stage("D", 8, 10, 1),
+            DagStage("A", 10, 5, 2),
+            DagStage("B", 10, 1, 5),
+            DagStage("C", 12, 4, 12),
+            DagStage("D", 8, 5, 1),
         ]
         edges = [("A", "B"), ("A", "C"), ("B", "C"), ("C", "D")]
-        exact = dag_exact(stages, edges, 10)
-        greedy = dag_greedy(stages, edges, 10)
+        exact = dag_exact(stages, edges, 4)
+        greedy = dag_greedy(stages, edges, 4)
         self.assertEqual(exact["selected"], ["C"])
         self.assertEqual(exact["duration"], 28)
         self.assertEqual(greedy["selected"], ["B"])
         self.assertEqual(greedy["duration"], 35)
+
+    def test_dag_greedy_uses_lexicographically_first_critical_path(self):
+        stages = [
+            DagStage("A", 1, 10, 0),
+            DagStage("B", 5, 1, 1),
+            DagStage("C", 5, 1, 2),
+            DagStage("D", 1, 10, 0),
+        ]
+        edges = [("A", "B"), ("A", "C"), ("B", "D"), ("C", "D")]
+        result = dag_greedy(stages, edges, 1)
+
+        self.assertEqual(result["trace"][0]["critical_path"], ["A", "B", "D"])
+        self.assertEqual(result["selected"], ["B"])
 
     def test_dag_greedy_tiebreak_by_reduction_then_index(self):
         # Misma razon d_i/c_i = 1.0, pero S0 tiene mayor reduccion (4 > 2)
@@ -141,6 +154,11 @@ class RutaTests(unittest.TestCase):
         self.assertIsNotNone(res["dp_last_row"])
         self.assertEqual(len(res["dp_last_row"]), 9)
         self.assertIsNotNone(res["loss_vs_greedy"])
+        expected_loss = (
+            res["dp_last_row"][8 - res["audit"]["total_cost"]]
+            - res["dp_last_row"][8 - res["greedy_audit_cost"]]
+        )
+        self.assertEqual(res["loss_vs_greedy"], expected_loss)
 
 
 if __name__ == "__main__":

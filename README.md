@@ -27,7 +27,12 @@ lógica del algoritmo.
 ## Requisitos
 
 - Python 3.10 o superior.
-- No se requieren dependencias externas para ejecutar la solución.
+- La solución y las pruebas no requieren dependencias externas.
+- Para generar las gráficas de los experimentos se requiere `matplotlib`:
+
+```powershell
+python -m pip install -r requirements.txt
+```
 
 ## Ejecución
 
@@ -68,6 +73,21 @@ Para comparar el DAG exacto con una instancia donde la heurística no es óptima
 ```powershell
 python scripts/validate_dag.py
 ```
+
+Este comando valida también el control DAG obligatorio de G3 con presupuesto
+`B = 4` y comprueba los resultados esperados: heurística `{B}` con duración 35
+y óptimo `{C}` con duración 28. La traza muestra la ruta crítica seleccionada
+en cada paso; si hay empate entre rutas, se escoge la lexicográficamente menor.
+
+Para regenerar las mediciones de complejidad y sus gráficas:
+
+```powershell
+python scripts/run_experiments.py
+```
+
+El experimento de presupuesto conjunto mide cinco tamaños y compara los
+tiempos con `O(m * 2^r + n * B)`. Requiere instalar `matplotlib` como se indica
+en los requisitos.
 
 El archivo `entrada_G3_mochila_20_nodos.json` es un caso de ejemplo
 suministrado para probar el algoritmo. Acepta el formato específico de la

@@ -197,25 +197,33 @@ dinámica ya almacena la máxima reducción de tiempo para todo presupuesto posi
 la pérdida exacta de reducción debida al exceso del voraz es:
 
 `ΔR = DP[n][B - a*] - DP[n][B - a_voraz]`.
+La implementación conserva la última fila de la DP y reporta `ΔR` en la salida
+de `combined_budget`. El experimento mide esta variante en cinco tamaños
+(`n ∈ {8, 10, 12, 14, 16}`, `r = 6`) y compara el tiempo con
+`O(m 2^r + nB)`; los datos y la gráfica están en
+`resultados/exp_variante2_conjunto.csv` y
+`resultados/graficas/variante2_tiempos.png`.
 
-Para un DAG, `critical_path_duration` calcula la ruta crítica por orden
-topológico en `O(n+m)`. **Deducción de `T(n, m) = O(n + m)`:**
+Para un DAG, `_critical_path` calcula la duración máxima y la ruta crítica
+lexicográficamente menor en `O(n+m)`. **Deducción de `T(n, m) = O(n + m)`:**
 1. Calcular los grados de entrada (`in_degree`) de los `n` nodos toma `O(n + m)`
    al recorrer cada nodo y cada arista una vez.
-2. El algoritmo de Kahn para obtener el orden topológico encola cada nodo una sola
-   vez y relaja cada arista exactamente una vez: `O(n + m)`.
-3. La programación dinámica sobre el orden topológico inicializa `dist[u] = t_u`
-   en `O(n)` y, para cada nodo `u` en orden, actualiza `dist[v] = max(dist[v], dist[u] + t_v)`
-   para cada arista saliente `(u, v)`, inspeccionando cada arista una vez: `O(n + m)`.
-4. La reconstrucción del camino crítico recorre los predecesores en `O(n)`.
-En suma, `T(n, m) = O(n + m)`.
+2. Kahn obtiene un orden topológico en `O(n + m)` usando una cola `deque`.
+3. La programación dinámica de sufijos visita cada nodo y cada arista una vez,
+   por lo que también cuesta `O(n + m)`.
+4. La reconstrucción lexicográfica inspecciona las aristas salientes de los
+   nodos de una sola ruta; en total recorre como máximo `m` aristas.
+En suma, `T(n, m) = O(n + m)`. `critical_path_duration` devuelve la duración de
+esa ruta.
 
 El problema de decidir qué etapas acelerar en un DAG (compromiso tiempo-costo
 discreto) es fuertemente NP-difícil (De et al., 1997), por lo que la DP
 pseudo-polinomial no se extiende. `dag_exact` enumera subconjuntos en
-`O(2^n(n+m))`, mientras `dag_greedy` recalcula la ruta crítica y selecciona la
-mejor razón reducción/costo entre las etapas críticas disponibles, con costo
-`O(n(n+m))`.
+`O(2^n(n+m))`, mientras `dag_greedy` recalcula la ruta crítica, considera
+únicamente sus etapas y selecciona por mayor razón `d_i/c_i`, mayor `d_i` y
+menor índice de entrada, con costo `O(n(n+m))`. Cuando hay rutas críticas de
+igual duración, usa la lexicográficamente menor por nombre de etapa; la ruta
+considerada se incluye en la traza.
 
 ## 6. Validación inicial
 
@@ -230,10 +238,13 @@ La carpeta `tests/` contiene pruebas automatizadas para:
 - solución exacta y heurística para DAG;
 - comparación del voraz con el óptimo por fuerza bruta.
 
-El script `scripts/validate_dag.py` también compara ambas estrategias en un
-contraejemplo reproducible: con presupuesto 6 y aristas `S0 -> S2` y
-`S1 -> S2`, la solución exacta selecciona `S2` y obtiene duración 6, mientras
-la heurística selecciona `S0` y `S1` y obtiene duración 10.
+El script `scripts/validate_dag.py` reproduce el control obligatorio de G3 con
+presupuesto `B = 4` y aristas `A -> B`, `A -> C`, `B -> C` y `C -> D`: la
+heurística selecciona `{B}` y obtiene duración 35; el óptimo selecciona `{C}`
+y obtiene duración 28. El mismo comando compara ambas estrategias en un
+contraejemplo adicional: con presupuesto 6 y aristas `S0 -> S2` y `S1 -> S2`,
+la solución exacta selecciona `S2` y obtiene duración 6, mientras la heurística
+selecciona `S0` y `S1` y obtiene duración 10.
 
 `scripts/run_experiments.py` ejecuta la validación experimental completa con
 semillas fijas, genera los CSV en `resultados/` y las gráficas en
@@ -241,21 +252,23 @@ semillas fijas, genera los CSV en `resultados/` y las gráficas en
 
 1. **Parte 1 (`exp_parte1_dp.csv`, `parte1_dp_complejidad.png`):** para
    `n ∈ {20, 40, 80, 120, 160, 220}` con `B = 6n` (`n·B` entre `2.400` y
-   `290.400`), el tiempo medido crece de `0.0187 s` a `0.2488 s`, siguiendo
+   `290.400`), el tiempo medido crece en conjunto de `0.0244 s` a `0.3484 s`, siguiendo
    linealmente la referencia teórica `O(n · B)`.
 2. **Parte 2 (`exp_parte2_auditoria.csv`, `parte2_auditoria_complejidad.png`):**
    para `n ∈ {20, 40, 80, 120, 160, 220}` y `r = n/2`, el tiempo del voraz
-   no ponderado (`0.00010 s` a `0.00198 s`) y ponderado (`0.00012 s` a
-   `0.00490 s`) se mantiene acotado por el crecimiento `O(n · r · min(n, r))`.
+   no ponderado (`0.00016 s` a `0.00472 s`) y ponderado (`0.00017 s` a
+   `0.00873 s`) crece en conjunto con la referencia `O(n · r · min(n, r))`.
 3. **Variante 2 (`exp_variante2_conjunto.csv`, `variante2_presupuesto_conjunto.png`):**
    en cinco instancias sintéticas se observa que cuando el voraz iguala a `a*`
    no hay pérdida (`ΔR = 0`), mientras que en la instancia 3 (`n = 12, B = 53`),
    el exceso `a_voraz - a* = 17 - 13 = 4` produce una pérdida de `ΔR = 3`
-   unidades de reducción (`73` vs `70`).
+   unidades de reducción (`73` vs `70`). El tiempo de esta variante se mide en
+   los mismos cinco tamaños y se compara con `O(m 2^r + nB)` en
+   `variante2_tiempos.png`.
 4. **Variante 3 (`exp_variante3_dag.csv`, `variante3_dag_tiempos.png`):** para
    `n ∈ {4, 6, 8, 10, 12, 14}`, `dag_exact` crece exponencialmente de
-   `0.00016 s` a `0.2177 s`, mientras `dag_greedy` permanece por debajo de
-   `0.001 s` (con un gap de `4` unidades en `n = 12`).
+   `0.00028 s` a `0.45559 s`, mientras `dag_greedy` tarda entre `0.00014 s` y
+   `0.00149 s` (con un gap de `4` unidades en `n = 12`).
 
 ## 7. Evidencia reproducible
 
