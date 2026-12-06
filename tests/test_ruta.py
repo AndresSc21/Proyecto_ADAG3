@@ -96,6 +96,52 @@ class RutaTests(unittest.TestCase):
         optimal = audit_optimal_cardinality(interactions, {"a", "b", "c"})
         self.assertGreaterEqual(len(greedy["selected"]), len(optimal["selected"]))
 
+    def test_g3_mandatory_dag_control(self):
+        stages = [
+            Stage("A", 10, 10, 2),
+            Stage("B", 10, 4, 5),
+            Stage("C", 12, 10, 12),
+            Stage("D", 8, 10, 1),
+        ]
+        edges = [("A", "B"), ("A", "C"), ("B", "C"), ("C", "D")]
+        exact = dag_exact(stages, edges, 10)
+        greedy = dag_greedy(stages, edges, 10)
+        self.assertEqual(exact["selected"], ["C"])
+        self.assertEqual(exact["duration"], 28)
+        self.assertEqual(greedy["selected"], ["B"])
+        self.assertEqual(greedy["duration"], 35)
+
+    def test_dag_greedy_tiebreak_by_reduction_then_index(self):
+        # Misma razon d_i/c_i = 1.0, pero S0 tiene mayor reduccion (4 > 2)
+        stages = [
+            Stage("S1", 10, 2, 2),
+            Stage("S0", 10, 4, 4),
+        ]
+        edges = [("S1", "S0")]
+        greedy = dag_greedy(stages, edges, 4)
+        self.assertEqual(greedy["selected"], ["S0"])
+
+        # Misma razon y misma reduccion: gana el menor indice en stages (S1 esta en indice 0)
+        stages_idx = [
+            Stage("S1", 10, 2, 2),
+            Stage("S0", 10, 2, 2),
+        ]
+        greedy_idx = dag_greedy(stages_idx, [("S1", "S0")], 2)
+        self.assertEqual(greedy_idx["selected"], ["S1"])
+
+    def test_combined_budget_exposes_dp_last_row_and_loss(self):
+        stages = [Stage("S1", 10, 4, 5), Stage("S2", 8, 3, 4)]
+        interactions = [
+            Interaction("I1", frozenset({"r1", "r2"}), cost=4),
+            Interaction("I2", frozenset({"r1"}), cost=2),
+            Interaction("I3", frozenset({"r2"}), cost=2),
+        ]
+        res = combined_budget(stages, interactions, {"r1", "r2"}, 8)
+        self.assertTrue(res["feasible"])
+        self.assertIsNotNone(res["dp_last_row"])
+        self.assertEqual(len(res["dp_last_row"]), 9)
+        self.assertIsNotNone(res["loss_vs_greedy"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
-instance,n_stages,B_total,a_star,a_greedy,excess_cost,reduction_exact,reduction_with_greedy,reduction_loss
-1,8,36,10,12,2,20,20,0
-2,10,43,13,13,0,43,43,0
-3,12,53,13,17,4,73,70,3
-4,14,61,19,19,0,60,60,0
-5,16,64,16,16,0,78,78,0
+instance,n_stages,r,B_total,theo_ops,seconds,a_star,a_greedy,excess_cost,reduction_exact,reduction_with_greedy,reduction_loss
+1,8,6,36,928,0.0008722000056877732,10,12,2,20,20,0
+2,10,6,43,1070,0.0012186000240035355,13,13,0,43,43,0
+3,12,6,53,1276,0.0015106999780982733,13,17,4,73,70,3
+4,14,6,61,1494,0.0016835000133141875,19,19,0,60,60,0
+5,16,6,64,1664,0.002133700007107109,16,16,0,78,78,0

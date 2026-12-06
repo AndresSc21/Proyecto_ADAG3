@@ -1,3 +1,9 @@
+"""Demostración rápida con una instancia pequeña conocida.
+
+Ejecuta la aceleración exacta (Parte 1), la auditoría voraz (Parte 2) y la
+auditoría ponderada por costo, imprimiendo el resultado en JSON.
+"""
+
 import json
 import sys
 from pathlib import Path

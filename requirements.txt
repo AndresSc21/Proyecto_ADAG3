@@ -1,1 +1,3 @@
-# La solución base usa únicamente la biblioteca estándar de Python.
+# La solución base (src/ruta.py y pruebas) usa únicamente la biblioteca estándar de Python.
+# Para generar las gráficas experimentales (scripts/run_experiments.py):
+matplotlib>=3.8

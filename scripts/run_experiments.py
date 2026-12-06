@@ -178,7 +178,9 @@ def experiment_combined_budget(out_dir: Path, plots_dir: Path) -> list[dict]:
         a_greedy = greedy_audit.get("total_cost", greedy_audit.get("cost"))
 
         total_budget = a_greedy + n_stages * 3
+        t0 = time.perf_counter()
         exact_comb = combined_budget(stages, interactions, risks, total_budget)
+        elapsed_comb = time.perf_counter() - t0
         a_star = exact_comb["audit"].get("total_cost", exact_comb["audit"].get("cost"))
         red_exact = exact_comb["acceleration"]["reduction"]
 
@@ -186,11 +188,17 @@ def experiment_combined_budget(out_dir: Path, plots_dir: Path) -> list[dict]:
         acc_greedy = accelerate_exact(stages, rem_greedy)
         red_greedy = acc_greedy["reduction"]
 
-        loss = red_exact - red_greedy
+        loss = exact_comb.get("loss_vs_greedy")
+        if loss is None:
+            loss = red_exact - red_greedy
+        theo_ops = n_inter * (2 ** r) + n_stages * total_budget
         rows.append({
             "instance": idx,
             "n_stages": n_stages,
+            "r": r,
             "B_total": total_budget,
+            "theo_ops": theo_ops,
+            "seconds": elapsed_comb,
             "a_star": a_star,
             "a_greedy": a_greedy,
             "excess_cost": a_greedy - a_star,
@@ -218,6 +226,22 @@ def experiment_combined_budget(out_dir: Path, plots_dir: Path) -> list[dict]:
     ax.grid(True, axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(plots_dir / "variante2_presupuesto_conjunto.png", dpi=150)
+    plt.close(fig)
+
+    ops = [r["theo_ops"] for r in rows]
+    secs = [r["seconds"] for r in rows]
+    scale = secs[-1] / ops[-1] if ops[-1] else 0.0
+    theo = [o * scale for o in ops]
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.plot(ops, secs, "o-", label="Tiempo medido (s)", linewidth=2)
+    ax.plot(ops, theo, "--", label="Referencia teorica O(m*2^r + n*B)", linewidth=1.5)
+    ax.set_xlabel("m * 2^r + n * B")
+    ax.set_ylabel("Tiempo de ejecucion (s)")
+    ax.set_title("Variante 2: Presupuesto conjunto — Tiempo medido vs teorico")
+    ax.legend()
+    ax.grid(True, alpha=0.3)
+    fig.tight_layout()
+    fig.savefig(plots_dir / "variante2_tiempos.png", dpi=150)
     plt.close(fig)
     return rows
 

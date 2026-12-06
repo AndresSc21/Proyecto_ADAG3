@@ -1,7 +1,12 @@
-"""Solución reproducible para la primera entrega del proyecto ADAG 3."""
+"""Solución reproducible para el proyecto ADAG G3 (aceleración bajo presupuesto y auditoría).
+
+Contiene las estructuras de datos base y los algoritmos exactos y aproximados
+para las dos partes del problema y sus tres variantes obligatorias.
+"""
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from itertools import combinations
 from typing import Iterable, Sequence
@@ -9,6 +14,8 @@ from typing import Iterable, Sequence
 
 @dataclass(frozen=True)
 class Stage:
+    """Representa una etapa de la cadena con su duración normal, costo y reducción al acelerar."""
+
     name: str
     duration: int
     cost: int
@@ -17,6 +24,8 @@ class Stage:
 
 @dataclass(frozen=True)
 class Interaction:
+    """Representa una interacción candidata a auditar, los riesgos que cubre y su costo."""
+
     name: str
     risks: frozenset[str]
     cost: int = 1
@@ -88,6 +97,7 @@ def accelerate_exact(
         "reduction": reduction,
         "duration": sum(stage.duration for stage in items) - reduction,
         "trace": decisions,
+        "dp_last_row": dp[-1],
         "complexity": f"O({len(items)}*{budget})",
     }
 
@@ -307,12 +317,23 @@ def combined_budget(
             "reason": "No hay presupuesto suficiente para una cobertura completa.",
         }
     acceleration = accelerate_exact(stages, budget - audit["total_cost"])
+    full_dp = accelerate_exact(stages, budget)
+    dp_last_row = full_dp.get("dp_last_row")
+    greedy_audit = audit_weighted_cost(interactions, risks)
+    greedy_cost = greedy_audit["total_cost"]
+    if dp_last_row is not None and greedy_cost <= budget:
+        loss_vs_greedy = dp_last_row[budget - audit["total_cost"]] - dp_last_row[budget - greedy_cost]
+    else:
+        loss_vs_greedy = None
     return {
         "feasible": True,
         "audit": audit,
         "acceleration": acceleration,
         "total_cost": audit["total_cost"] + acceleration["total_cost"],
         "remaining_budget": budget - audit["total_cost"],
+        "dp_last_row": dp_last_row,
+        "greedy_audit_cost": greedy_cost,
+        "loss_vs_greedy": loss_vs_greedy,
     }
 
 
@@ -340,12 +361,12 @@ def critical_path_duration(
     for source, target in edges:
         outgoing[source].append(target)
         indegree[target] += 1
-    queue = [name for name, degree in indegree.items() if degree == 0]
+    queue = deque(name for name, degree in indegree.items() if degree == 0)
     distance = {name: 0 for name in names}
     by_name = {stage.name: stage for stage in stages}
     visited = 0
     while queue:
-        current = queue.pop(0)
+        current = queue.popleft()
         visited += 1
         duration = by_name[current].duration - (
             by_name[current].reduction if current in accelerated else 0
@@ -374,9 +395,9 @@ def _critical_path_nodes(
         incoming[target].append(source)
         indegree[target] += 1
     order: list[str] = []
-    queue = [name for name, degree in indegree.items() if degree == 0]
+    queue = deque(name for name, degree in indegree.items() if degree == 0)
     while queue:
-        current = queue.pop(0)
+        current = queue.popleft()
         order.append(current)
         for target in outgoing[current]:
             indegree[target] -= 1
@@ -455,12 +476,13 @@ def dag_greedy(
         candidates = [stage for stage in candidates if stage.cost <= remaining]
         if not candidates:
             break
+        index_by_name = {stage.name: idx for idx, stage in enumerate(stages)}
         best = max(
             candidates,
             key=lambda stage: (
                 stage.reduction / stage.cost if stage.cost else float("inf"),
-                -stage.cost,
-                stage.name,
+                stage.reduction,
+                -index_by_name[stage.name],
             ),
         )
         selected.add(best.name)
