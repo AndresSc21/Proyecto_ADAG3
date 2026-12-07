@@ -1,14 +1,30 @@
 SUSTENTACION INDIVIDUAL - G3 / RUTA / PARALELO
 Integrante: ANDRES FELIPE SALAZAR
-Variante: variante_4.json | Presupuesto B=24
+Dato: variantes_prueba/variante_4.json
+Etapas: 50 | Aristas: 104 | Presupuesto B: 137
 Regla individual: 2
+Optimo exacto: no calculado (enumerar 2^50 subconjuntos no es viable).
 
-Heuristica: {E01, E05, E07, E09, E10} | costo=23 | duracion=49
-Optimo exacto: {E01, E05, E07, E09, E10} | costo=23 | duracion=49
+Heuristica: {E02, E06, E08, E09, E10, E11, E12, E14, E18, E20, E21, E22, E32, E35, E36, E38, E39, E40, E43}
+Costo: 137 | Duracion: 354
 Traza:
-1: acelera E07 | costo 5 | duracion 75 -> 71
-2: acelera E09 | costo 6 | duracion 71 -> 63
-3: acelera E10 | costo 3 | duracion 63 -> 58
-4: acelera E01 | costo 3 | duracion 58 -> 54
-5: acelera E05 | costo 6 | duracion 54 -> 49
+1: acelera E32 | costo 4 | duracion 469 -> 449
+2: acelera E39 | costo 6 | duracion 449 -> 446
+3: acelera E02 | costo 3 | duracion 446 -> 443
+4: acelera E18 | costo 6 | duracion 443 -> 439
+5: acelera E20 | costo 8 | duracion 439 -> 434
+6: acelera E21 | costo 3 | duracion 434 -> 427
+7: acelera E11 | costo 5 | duracion 427 -> 424
+8: acelera E12 | costo 8 | duracion 424 -> 418
+9: acelera E14 | costo 12 | duracion 418 -> 414
+10: acelera E38 | costo 18 | duracion 414 -> 411
+11: acelera E36 | costo 4 | duracion 411 -> 400
+12: acelera E40 | costo 4 | duracion 400 -> 392
+13: acelera E08 | costo 12 | duracion 392 -> 385
+14: acelera E10 | costo 5 | duracion 385 -> 381
+15: acelera E35 | costo 14 | duracion 381 -> 370
+16: acelera E43 | costo 9 | duracion 370 -> 368
+17: acelera E06 | costo 10 | duracion 368 -> 358
+18: acelera E22 | costo 3 | duracion 358 -> 356
+19: acelera E09 | costo 3 | duracion 356 -> 354
 Ancho de busqueda: 2
