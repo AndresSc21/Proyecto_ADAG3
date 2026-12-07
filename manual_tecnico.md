@@ -120,7 +120,12 @@ La raíz del objeto de salida incluye:
 - `combined_budget`: resultado exacto de cobertura ponderada seguido de
   aceleración con el saldo. Si no alcanza el presupuesto, contiene
   `feasible: false`, `audit` y `reason`; si es factible, contiene `audit`,
-  `acceleration`, `total_cost` y `remaining_budget`. En `audit` aparecen
+  `acceleration`, `total_cost`, `remaining_budget`, `greedy_audit_cost`,
+  `loss_vs_greedy` y `dp_last_row`. `loss_vs_greedy` es la reducción que se
+  pierde al reservar el costo de la cobertura voraz en vez del costo óptimo;
+  se calcula consultando la última fila de la DP. Si la cobertura voraz no cabe
+  en el presupuesto, el campo es `null`. `dp_last_row[b]` contiene la máxima
+  reducción de aceleración alcanzable con presupuesto `b`. En `audit` aparecen
   `selected`, `covered`, `total_cost`, `feasible` y `complexity`; `acceleration`
   tiene el mismo contrato descrito arriba.
 - `verification`: booleanos `acceleration_budget_respected`,
@@ -195,8 +200,12 @@ ponderada exacta y usa el presupuesto sobrante para acelerar.
 experimental, no un algoritmo para casos grandes.
 `validate_dag.py` valida el control obligatorio de G3 (`B = 4`, aristas
 `A→B, A→C, B→C, C→D`) y muestra además un contraejemplo reproducible donde la
-heurística DAG no alcanza la solución exacta. `run_experiments.py` genera las
-mediciones con semillas fijas y requiere `matplotlib`.
+heurística DAG no alcanza la solución exacta. El comando de README conserva
+resultados, trazas y tiempos en `resultados/control_dag_g3.json`. Los casos de
+control están fijados en el código y son deterministas, por lo que no usan
+semilla aleatoria. `run_experiments.py` genera mediciones en seis tamaños para
+ruta crítica, DAG exacto y heurístico y compara los tiempos con sus respectivos
+modelos `O(n + m)`, `O(2^n(n + m))` y `O(n(n + m))`; requiere `matplotlib`.
 
 ## Limitaciones conocidas
 

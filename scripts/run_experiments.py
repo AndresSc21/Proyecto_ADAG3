@@ -21,12 +21,14 @@ import matplotlib.pyplot as plt
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.ruta import (
+    DagStage,
     Interaction,
     Stage,
     accelerate_exact,
     audit_greedy,
     audit_weighted_cost,
     combined_budget,
+    critical_path_duration,
     dag_exact,
     dag_greedy,
 )
@@ -247,12 +249,17 @@ def experiment_combined_budget(out_dir: Path, plots_dir: Path) -> list[dict]:
 
 
 def experiment_dag(out_dir: Path, plots_dir: Path) -> list[dict]:
-    """Compara dag_exact O(2^n(n+m)) vs dag_greedy O(n(n+m)) en 6 tamanos."""
+    """Compara ruta crítica, DAG exacto y heurística contra sus cotas en 6 tamaños."""
     rows = []
     for n in (4, 6, 8, 10, 12, 14):
         rng = random.Random(5026 + n)
         stages = [
-            Stage(f"S{i}", rng.randint(10, 50), rng.randint(2, 8), rng.randint(2, 10))
+            DagStage(
+                f"S{i}",
+                rng.randint(10, 50),
+                rng.randint(2, 8),
+                rng.randint(2, 10),
+            )
             for i in range(n)
         ]
         edges = []
@@ -265,6 +272,10 @@ def experiment_dag(out_dir: Path, plots_dir: Path) -> list[dict]:
         budget = n * 2
 
         t0 = time.perf_counter()
+        critical_duration = critical_path_duration(stages, edges, set())
+        t_critical = time.perf_counter() - t0
+
+        t0 = time.perf_counter()
         res_ex = dag_exact(stages, edges, budget)
         t_ex = time.perf_counter() - t0
 
@@ -272,12 +283,20 @@ def experiment_dag(out_dir: Path, plots_dir: Path) -> list[dict]:
         res_gr = dag_greedy(stages, edges, budget)
         t_gr = time.perf_counter() - t0
 
+        path_ops = n + len(edges)
+        exact_ops = (2 ** n) * path_ops
+        greedy_ops = n * path_ops
         rows.append({
             "n": n,
             "m": len(edges),
             "budget": budget,
+            "theoretical_path_ops": path_ops,
+            "theoretical_exact_ops": exact_ops,
+            "theoretical_greedy_ops": greedy_ops,
+            "seconds_critical_path": t_critical,
             "seconds_exact": t_ex,
             "seconds_greedy": t_gr,
+            "critical_path_duration": critical_duration,
             "duration_exact": res_ex["duration"],
             "duration_greedy": res_gr["duration"],
             "gap": res_gr["duration"] - res_ex["duration"],
@@ -285,19 +304,48 @@ def experiment_dag(out_dir: Path, plots_dir: Path) -> list[dict]:
 
     _write_csv(out_dir / "exp_variante3_dag.csv", rows)
 
-    ns = [r["n"] for r in rows]
-    tex = [r["seconds_exact"] for r in rows]
-    tgr = [r["seconds_greedy"] for r in rows]
-
-    fig, ax = plt.subplots(figsize=(7, 4.5))
-    ax.plot(ns, tex, "o-", label="DAG exacto O(2^n (n+m))", linewidth=2)
-    ax.plot(ns, tgr, "s-", label="DAG heuristica O(n (n+m))", linewidth=2)
-    ax.set_yscale("log")
-    ax.set_xlabel("Numero de etapas n")
-    ax.set_ylabel("Tiempo de ejecucion (s, escala log)")
-    ax.set_title("Variante 3: Flujo DAG — Tiempo exacto vs heuristica")
-    ax.legend()
-    ax.grid(True, which="both", alpha=0.3)
+    series = [
+        (
+            "Ruta crítica",
+            "theoretical_path_ops",
+            "seconds_critical_path",
+            "O(n + m)",
+        ),
+        (
+            "DAG exacto",
+            "theoretical_exact_ops",
+            "seconds_exact",
+            "O(2^n (n + m))",
+        ),
+        (
+            "DAG heurístico",
+            "theoretical_greedy_ops",
+            "seconds_greedy",
+            "O(n (n + m))",
+        ),
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
+    for ax, (title, ops_key, seconds_key, complexity) in zip(axes, series):
+        operations = [row[ops_key] for row in rows]
+        measured = [row[seconds_key] for row in rows]
+        scale = measured[-1] / operations[-1] if operations[-1] else 0.0
+        theoretical = [ops * scale for ops in operations]
+        ax.plot(operations, measured, "o-", label="Tiempo medido", linewidth=2)
+        ax.plot(
+            operations,
+            theoretical,
+            "--",
+            label=f"Referencia {complexity}",
+            linewidth=1.5,
+        )
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("Operaciones teóricas")
+        ax.set_ylabel("Tiempo (s)")
+        ax.set_title(title)
+        ax.legend(fontsize="small")
+        ax.grid(True, which="both", alpha=0.3)
+    fig.suptitle("Variante 3: DAG — tiempo medido frente a T(n, m)")
     fig.tight_layout()
     fig.savefig(plots_dir / "variante3_dag_tiempos.png", dpi=150)
     plt.close(fig)

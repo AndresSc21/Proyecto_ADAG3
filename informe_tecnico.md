@@ -3,9 +3,8 @@
 ## 1. Identificación
 
 **Proyecto:** Proyecto_ADAG3 — Ruta: aceleración bajo presupuesto y cobertura de auditoría
-**Integrantes:** 
-Andres Felipe Salazar - Grupo 3
-Manuel Alejandro Hurtado - Grupo 1
+**Grupo:** G3
+**Integrantes:** Andres Felipe Salazar y Manuel Alejandro Hurtado
 **Implementación:** Python 3.10+
 
 ## 2. Formalización del problema
@@ -225,7 +224,7 @@ menor índice de entrada, con costo `O(n(n+m))`. Cuando hay rutas críticas de
 igual duración, usa la lexicográficamente menor por nombre de etapa; la ruta
 considerada se incluye en la traza.
 
-## 6. Validación inicial
+## 6. Validación y mediciones
 
 La carpeta `tests/` contiene pruebas automatizadas para:
 
@@ -236,15 +235,20 @@ La carpeta `tests/` contiene pruebas automatizadas para:
 - verificación de factibilidad de la unión de riesgos;
 - presupuesto conjunto de auditoría y aceleración;
 - solución exacta y heurística para DAG;
+- coincidencia entre el DAG exacto sobre una cadena y Mochila 0/1;
 - comparación del voraz con el óptimo por fuerza bruta.
 
 El script `scripts/validate_dag.py` reproduce el control obligatorio de G3 con
 presupuesto `B = 4` y aristas `A -> B`, `A -> C`, `B -> C` y `C -> D`: la
 heurística selecciona `{B}` y obtiene duración 35; el óptimo selecciona `{C}`
-y obtiene duración 28. El mismo comando compara ambas estrategias en un
-contraejemplo adicional: con presupuesto 6 y aristas `S0 -> S2` y `S1 -> S2`,
-la solución exacta selecciona `S2` y obtiene duración 6, mientras la heurística
-selecciona `S0` y `S1` y obtiene duración 10.
+y obtiene duración 28. El JSON persistido en
+`resultados/control_dag_g3.json` contiene entradas, selecciones, rutas críticas,
+traza voraz, tiempos de ambas soluciones y el resultado de la comprobación.
+El caso de control y el contraejemplo son datos fijos, sin aleatoriedad. El
+mismo comando compara ambas estrategias en un contraejemplo adicional: con
+presupuesto 6 y aristas `S0 -> S2` y `S1 -> S2`, la solución exacta selecciona
+`S2` y obtiene duración 6, mientras la heurística selecciona `S0` y `S1` y
+obtiene duración 10.
 
 `scripts/run_experiments.py` ejecuta la validación experimental completa con
 semillas fijas, genera los CSV en `resultados/` y las gráficas en
@@ -265,10 +269,16 @@ semillas fijas, genera los CSV en `resultados/` y las gráficas en
    unidades de reducción (`73` vs `70`). El tiempo de esta variante se mide en
    los mismos cinco tamaños y se compara con `O(m 2^r + nB)` en
    `variante2_tiempos.png`.
-4. **Variante 3 (`exp_variante3_dag.csv`, `variante3_dag_tiempos.png`):** para
-   `n ∈ {4, 6, 8, 10, 12, 14}`, `dag_exact` crece exponencialmente de
-   `0.00028 s` a `0.45559 s`, mientras `dag_greedy` tarda entre `0.00014 s` y
-   `0.00149 s` (con un gap de `4` unidades en `n = 12`).
+4. **Variante 3 (`exp_variante3_dag.csv`, `variante3_dag_tiempos.png`):**
+   para `n ∈ {4, 6, 8, 10, 12, 14}`, se midieron la ruta crítica (`O(n+m)`),
+   `dag_exact` (`O(2^n(n+m))`) y `dag_greedy` (`O(n(n+m))`). La tabla registra
+   sus operaciones teóricas (`n+m`, `2^n(n+m)` y `n(n+m)`) y el gráfico compara
+   los tiempos medidos con referencias teóricas escaladas al último punto. En
+   esta ejecución, la ruta crítica tomó entre `0.000021 s` y `0.000049 s`,
+   `dag_exact` entre `0.000147 s` y `0.189171 s`, y `dag_greedy` entre
+   `0.000091 s` y `0.000624 s`. Los tiempos muy pequeños presentan ruido de
+   medición; la comparación es empírica y no reemplaza las cotas asintóticas.
+   La brecha de calidad fue `4` unidades en `n = 12`.
 
 ## 7. Evidencia reproducible
 
@@ -283,7 +293,7 @@ El caso de ejemplo suministrado para el grupo está en
 - auditoría voraz de costo `24`, cubriendo las 12 categorías;
 - auditoría ponderada de costo `25`, cubriendo las 12 categorías;
 - solución conjunta de costo total `100`, reducción `58` y duración `443`;
-- solución DAG exacta de duración `446` y heurística DAG de duración `447`.
+- solución DAG exacta y heurística de duración `446`.
 
 La tabla legible está en
 `resultados/entrada_G3_mochila_20_nodos_resumen.md` y la traza completa en
@@ -291,14 +301,14 @@ La tabla legible está en
 
 ### 7.1 Tabla resumen para la entrega
 
-| Sección | Seleccionados | Costo | Reducción | Duración | Factible |
-|---|---|---:|---:|---:|:---:|
-| Aceleración | E02, E03, E04, E06, E08, E12 | 72 | 55 | 446 | Sí |
-| Auditoría voraz | E18_completa, E19_completa, E20_completa, E01_parcial | 24 | — | — | Sí |
-| Auditoría ponderada | E01_parcial, E12_completa, E13_completa, E18_parcial, E11_completa | 25 | — | — | Sí |
-| Presupuesto conjunto | Auditoría: E07_completa, E17_completa, E18_completa, E19_parcial; aceleración: E03, E04, E06, E08, E12, E16 | 100 | 58 | 443 | Sí |
+| Sección | Seleccionados | Costo | Reducción | Duración | Factible | Pérdida vs. voraz |
+|---|---|---:|---:|---:|:---:|---:|
+| Aceleración | E02, E03, E04, E06, E08, E12 | 72 | 55 | 446 | Sí | — |
+| Auditoría voraz | E18_completa, E19_completa, E20_completa, E01_parcial | 24 | — | — | Sí | — |
+| Auditoría ponderada | E01_parcial, E12_completa, E13_completa, E18_parcial, E11_completa | 25 | — | — | Sí | — |
+| Presupuesto conjunto | Auditoría: E07_completa, E17_completa, E18_completa, E19_parcial; aceleración: E03, E04, E06, E08, E12, E16 | 100 | 58 | 443 | Sí | 1 |
 
-El tiempo medido en la ejecución guardada fue `0.018087` segundos. La traza de
+El tiempo medido en la ejecución guardada fue `0.013909` segundos. La traza de
 la aceleración independiente contiene 1.460 celdas (`20 × 73`); la salida
 también guarda la traza de la aceleración con presupuesto sobrante en la
 sección conjunta. El cronómetro de
@@ -308,6 +318,11 @@ y normalización del archivo, la serialización JSON y los cálculos DAG. El tie
 depende del equipo y de la ejecución; no se interpreta como una cota teórica.
 La traza completa se entrega en el
 repositorio porque ocuparía muchas páginas en el informe PDF.
+La salida actual también conserva `dp_last_row`, `greedy_audit_cost` y
+`loss_vs_greedy`: para este ejemplo la cobertura ponderada óptima cuesta `24`,
+la voraz cuesta `25`, y la reducción máxima de aceleración pierde `1` unidad
+con la cobertura voraz. La evidencia JSON del caso de ejemplo informa una
+duración DAG de `446` tanto para la solución exacta como para la heurística.
 
 Los datos privados de la profesora no se distribuyen en el repositorio. El
 adaptador puede procesar entradas de evaluación que respeten el contrato del

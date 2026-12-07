@@ -75,6 +75,26 @@ class RutaTests(unittest.TestCase):
         self.assertLessEqual(exact["total_cost"], 3)
         self.assertLessEqual(greedy["total_cost"], 3)
 
+    def test_exact_dag_on_a_chain_matches_knapsack(self):
+        stages = [
+            Stage("A", 10, 4, 5),
+            Stage("B", 8, 3, 4),
+            Stage("C", 9, 6, 8),
+        ]
+        budget = 7
+        acceleration = accelerate_exact(stages, budget)
+        dag_stages = [
+            DagStage(stage.name, stage.duration, stage.cost, stage.reduction)
+            for stage in stages
+        ]
+        edges = [("A", "B"), ("B", "C")]
+
+        dag = dag_exact(dag_stages, edges, budget)
+
+        self.assertEqual(dag["duration"], acceleration["duration"])
+        self.assertEqual(dag["total_cost"], acceleration["total_cost"])
+        self.assertEqual(dag["selected"], [stage.name for stage in acceleration["selected"]])
+
     def test_dag_heuristic_counterexample_is_not_optimal(self):
         stages = [
             DagStage("S0", 5, 2, 4),

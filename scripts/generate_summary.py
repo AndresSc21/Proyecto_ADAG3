@@ -53,8 +53,11 @@ def main() -> None:
             "reduccion": combined["acceleration"]["reduction"],
             "duracion": combined["acceleration"]["duration"],
             "factible": data["verification"]["combined_budget_respected"],
+            "perdida_reduccion_vs_voraz": combined.get("loss_vs_greedy"),
         },
     ]
+    for row in rows[:-1]:
+        row["perdida_reduccion_vs_voraz"] = "N/A"
     output_csv = Path(args.csv)
     output_csv.parent.mkdir(parents=True, exist_ok=True)
     with output_csv.open("w", newline="", encoding="utf-8") as file:
@@ -69,14 +72,15 @@ def main() -> None:
         f"- Tiempo de ejecución: `{data['elapsed_seconds']:.6f}` segundos",
         f"- Estados DP registrados: `{len(acceleration['trace'])}`",
         "",
-        "| Sección | Seleccionados | Costo | Reducción | Duración | Factible |",
-        "|---|---|---:|---:|---:|:---:|",
+        "| Sección | Seleccionados | Costo | Reducción | Duración | Factible | Pérdida de reducción vs. voraz |",
+        "|---|---|---:|---:|---:|:---:|---:|",
     ]
     for row in rows:
         selected = row["seleccionados"].replace("|", "\\|")
         lines.append(
             f"| {row['seccion']} | {selected} | {row['costo']} | "
-            f"{row['reduccion']} | {row['duracion']} | {row['factible']} |"
+            f"{row['reduccion']} | {row['duracion']} | {row['factible']} | "
+            f"{row['perdida_reduccion_vs_voraz']} |"
         )
     lines.extend(
         [

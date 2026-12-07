@@ -1,0 +1,129 @@
+﻿{
+  "deterministic": true,
+  "seed": null,
+  "seed_note": "Los casos son fijos y no utilizan aleatoriedad.",
+  "mandatory_control": {
+    "budget": 4,
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "exact": {
+      "selected": [
+        "C"
+      ],
+      "total_cost": 4,
+      "duration": 28,
+      "critical_path": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "feasible": true,
+      "complexity": "O(2^4*(4+4))"
+    },
+    "greedy": {
+      "selected": [
+        "B"
+      ],
+      "total_cost": 1,
+      "duration": 35,
+      "critical_path": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "trace": [
+        {
+          "stage": "B",
+          "cost": 1,
+          "critical_path": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "duration_before": 40,
+          "duration_after": 35
+        }
+      ],
+      "complexity": "O(4*(4+4))"
+    },
+    "timings_seconds": {
+      "exact_seconds": 0.00013130000002092856,
+      "greedy_seconds": 6.659999985458853e-05
+    },
+    "matches_expected": true
+  },
+  "counterexample": {
+    "exact": {
+      "selected": [
+        "S2"
+      ],
+      "total_cost": 5,
+      "duration": 6,
+      "critical_path": [
+        "S0",
+        "S2"
+      ],
+      "feasible": true,
+      "complexity": "O(2^3*(3+2))"
+    },
+    "greedy": {
+      "selected": [
+        "S0",
+        "S1"
+      ],
+      "total_cost": 6,
+      "duration": 10,
+      "critical_path": [
+        "S1",
+        "S2"
+      ],
+      "trace": [
+        {
+          "stage": "S0",
+          "cost": 2,
+          "critical_path": [
+            "S0",
+            "S2"
+          ],
+          "duration_before": 12,
+          "duration_after": 11
+        },
+        {
+          "stage": "S1",
+          "cost": 4,
+          "critical_path": [
+            "S1",
+            "S2"
+          ],
+          "duration_before": 11,
+          "duration_after": 10
+        }
+      ],
+      "complexity": "O(3*(3+2))"
+    },
+    "timings_seconds": {
+      "exact_seconds": 7.980000009411015e-05,
+      "greedy_seconds": 6.269999994401587e-05
+    },
+    "heuristic_is_not_optimal": true
+  }
+}

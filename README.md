@@ -1,11 +1,11 @@
 # Proyecto_ADAG3 — Ruta
 
-Primera entrega de **Análisis y Diseño de Algoritmos 2026-B**.
+Segunda entrega de **Análisis y Diseño de Algoritmos 2026-B**.
 
-Integrantes:
+Equipo G3:
 
-- Andres Felipe Salazar - Grupo 3
-- Manuel Alejandro Hurtado - Grupo 1
+- Andres Felipe Salazar
+- Manuel Alejandro Hurtado
 
 ## Alcance
 
@@ -71,13 +71,16 @@ python scripts/validate_greedy.py
 Para comparar el DAG exacto con una instancia donde la heurística no es óptima:
 
 ```powershell
-python scripts/validate_dag.py
+python scripts/validate_dag.py |
+  Set-Content -Encoding utf8 resultados/control_dag_g3.json
 ```
 
 Este comando valida también el control DAG obligatorio de G3 con presupuesto
 `B = 4` y comprueba los resultados esperados: heurística `{B}` con duración 35
 y óptimo `{C}` con duración 28. La traza muestra la ruta crítica seleccionada
 en cada paso; si hay empate entre rutas, se escoge la lexicográficamente menor.
+El JSON conserva las duraciones medidas de la solución exacta y la heurística.
+El caso es determinista y no utiliza aleatoriedad.
 
 Para regenerar las mediciones de complejidad y sus gráficas:
 
@@ -87,7 +90,9 @@ python scripts/run_experiments.py
 
 El experimento de presupuesto conjunto mide cinco tamaños y compara los
 tiempos con `O(m * 2^r + n * B)`. Requiere instalar `matplotlib` como se indica
-en los requisitos.
+en los requisitos. La variante DAG mide seis tamaños para la ruta crítica,
+el algoritmo exacto y la heurística, y los contrasta con `O(n + m)`,
+`O(2^n * (n + m))` y `O(n * (n + m))`, respectivamente.
 
 El archivo `entrada_G3_mochila_20_nodos.json` es un caso de ejemplo
 suministrado para probar el algoritmo. Acepta el formato específico de la
@@ -102,7 +107,7 @@ La evidencia generada está en `resultados/entrada_G3_mochila_20_nodos.json`.
 Para verla en forma de tabla, ejecutar:
 
 ```powershell
-python scripts/generate_summary.py entrada_G3_mochila_20_nodos.json `
+python scripts/generate_summary.py resultados/entrada_G3_mochila_20_nodos.json `
   --csv resultados/entrada_G3_mochila_20_nodos_resumen.csv `
   --markdown resultados/entrada_G3_mochila_20_nodos_resumen.md
 ```
@@ -143,3 +148,4 @@ conjunto; la primera parte usa `budget`, `stages[].cost` y
 - `data/casos_profesora/`: ubicación opcional para casos externos autorizados.
 - `entrada_G3_mochila_20_nodos.json`: entrada de ejemplo suministrada.
 - `resultados/entrada_G3_mochila_20_nodos.json`: evidencia reproducible del ejemplo.
+- `resultados/control_dag_g3.json`: evidencia cronometrada del control DAG obligatorio.
