@@ -442,52 +442,241 @@ def dag_exact(
 
 
 def dag_greedy(
-    stages: Sequence[DagStage], edges: Sequence[tuple[str, str]], budget: int
+    stages: Sequence[DagStage],
+    edges: Sequence[tuple[str, str]],
+    budget: int,
+    rule: int | None = None,
 ) -> dict[str, object]:
-    """Heurística: recalcula ruta crítica y elige d_i/c_i en ella."""
+    """Heurística DAG base o una de las reglas individuales de sustentación."""
     if budget < 0:
         raise ValueError("El presupuesto no puede ser negativo.")
+    if rule not in (None, 1, 2, 3):
+        raise ValueError("La regla debe ser 1, 2, 3 o None.")
     _validate_dag(stages, edges)
-    selected: set[str] = set()
-    remaining = budget
-    trace = []
-    while True:
-        current_duration, critical_path = _critical_path(stages, edges, selected)
+    index_by_name = {stage.name: idx for idx, stage in enumerate(stages)}
+    by_name = {stage.name: stage for stage in stages}
+    all_names = set(by_name)
+
+    def priority(stage: DagStage) -> tuple[float, int, int]:
+        return (
+            stage.reduction / stage.cost if stage.cost else float("inf"),
+            stage.reduction,
+            -index_by_name[stage.name],
+        )
+
+    def get_candidates(
+        selected: set[str], remaining: int, eligible_names: set[str]
+    ) -> tuple[int, list[str], list[DagStage]]:
+        duration, critical_path = _critical_path(stages, edges, selected)
         candidates = [
             stage
             for stage in stages
-            if stage.name in critical_path and stage.name not in selected
+            if stage.name in critical_path
+            and stage.name not in selected
+            and stage.name in eligible_names
+            and stage.cost <= remaining
         ]
-        candidates = [stage for stage in candidates if stage.cost <= remaining]
-        if not candidates:
-            break
-        index_by_name = {stage.name: idx for idx, stage in enumerate(stages)}
-        best = max(
-            candidates,
-            key=lambda stage: (
-                stage.reduction / stage.cost if stage.cost else float("inf"),
-                stage.reduction,
-                -index_by_name[stage.name],
+        return duration, critical_path, candidates
+
+    def run_greedy(
+        eligible_names: set[str],
+    ) -> tuple[set[str], list[dict[str, object]]]:
+        selected: set[str] = set()
+        remaining = budget
+        trace: list[dict[str, object]] = []
+        while True:
+            current_duration, critical_path, candidates = get_candidates(
+                selected, remaining, eligible_names
+            )
+            if not candidates:
+                return selected, trace
+            best = max(candidates, key=priority)
+            selected.add(best.name)
+            remaining -= best.cost
+            new_duration = critical_path_duration(stages, edges, selected)
+            trace.append(
+                {
+                    "stage": best.name,
+                    "cost": best.cost,
+                    "critical_path": critical_path,
+                    "duration_before": current_duration,
+                    "duration_after": new_duration,
+                }
+            )
+
+    def make_result(
+        selected: set[str],
+        trace: list[dict[str, object]],
+        complexity: str,
+    ) -> dict[str, object]:
+        final_duration, final_path = _critical_path(stages, edges, selected)
+        return {
+            "selected": sorted(selected),
+            "total_cost": sum(by_name[name].cost for name in selected),
+            "duration": final_duration,
+            "critical_path": final_path,
+            "trace": trace,
+            "complexity": complexity,
+        }
+
+    if rule is None:
+        selected, trace = run_greedy(all_names)
+        return make_result(
+            selected,
+            trace,
+            f"O({len(stages)}*({len(stages)}+{len(edges)}))",
+        )
+
+    if rule == 1:
+        selected, trace = run_greedy(all_names)
+        while selected:
+            current_duration, critical_path = _critical_path(
+                stages, edges, selected
+            )
+            current_cost = sum(by_name[name].cost for name in selected)
+            best_swap: tuple[
+                tuple[int, int, tuple[str, ...]], set[str], str, str
+            ] | None = None
+            for removed_name in sorted(selected):
+                removed = by_name[removed_name]
+                for candidate in stages:
+                    if (
+                        candidate.name in selected
+                        or candidate.name not in critical_path
+                        or current_cost - removed.cost + candidate.cost > budget
+                    ):
+                        continue
+                    swapped = selected - {removed_name} | {candidate.name}
+                    new_duration = critical_path_duration(stages, edges, swapped)
+                    if new_duration >= current_duration:
+                        continue
+                    new_cost = current_cost - removed.cost + candidate.cost
+                    rank = (new_duration, new_cost, tuple(sorted(swapped)))
+                    if best_swap is None or rank < best_swap[0]:
+                        best_swap = (rank, swapped, removed_name, candidate.name)
+            if best_swap is None:
+                break
+            rank, selected, removed_name, added_name = best_swap
+            trace.append(
+                {
+                    "action": "swap",
+                    "removed_stage": removed_name,
+                    "stage": added_name,
+                    "cost": by_name[added_name].cost,
+                    "critical_path": critical_path,
+                    "duration_before": current_duration,
+                    "duration_after": rank[0],
+                }
+            )
+        result = make_result(
+            selected,
+            trace,
+            f"O(k*n^2*(n+m)), k<=2^n, n={len(stages)}, m={len(edges)}",
+        )
+        result["rule"] = 1
+        return result
+
+    if rule == 2:
+        frontier: list[
+            tuple[frozenset[str], int, list[dict[str, object]]]
+        ] = [(frozenset(), budget, [])]
+        completed: list[tuple[set[str], list[dict[str, object]]]] = []
+        while frontier:
+            expanded: dict[
+                frozenset[str],
+                tuple[frozenset[str], int, list[dict[str, object]]],
+            ] = {}
+            for selected_frozen, remaining, trace in frontier:
+                selected = set(selected_frozen)
+                _, critical_path, candidates = get_candidates(
+                    selected, remaining, all_names
+                )
+                if not candidates:
+                    completed.append((selected, trace))
+                    continue
+                for candidate in sorted(
+                    candidates, key=priority, reverse=True
+                )[:2]:
+                    next_selected = selected | {candidate.name}
+                    next_remaining = remaining - candidate.cost
+                    duration_after = critical_path_duration(
+                        stages, edges, next_selected
+                    )
+                    next_trace = trace + [
+                        {
+                            "stage": candidate.name,
+                            "cost": candidate.cost,
+                            "critical_path": critical_path,
+                            "duration_before": critical_path_duration(
+                                stages, edges, selected
+                            ),
+                            "duration_after": duration_after,
+                        }
+                    ]
+                    state = (frozenset(next_selected), next_remaining, next_trace)
+                    expanded[state[0]] = state
+            frontier = sorted(
+                expanded.values(),
+                key=lambda plan: (
+                    critical_path_duration(stages, edges, set(plan[0])),
+                    budget - plan[1],
+                    tuple(sorted(plan[0])),
+                ),
+            )[:2]
+        selected, trace = min(
+            completed,
+            key=lambda plan: (
+                critical_path_duration(stages, edges, plan[0]),
+                sum(by_name[name].cost for name in plan[0]),
+                tuple(sorted(plan[0])),
             ),
         )
-        selected.add(best.name)
-        remaining -= best.cost
-        new_duration = critical_path_duration(stages, edges, selected)
-        trace.append(
+        result = make_result(
+            selected,
+            trace,
+            f"O(n*(n+m+n*log(n))) beam width 2, n={len(stages)}, m={len(edges)}",
+        )
+        result["rule"] = 2
+        result["beam_width"] = 2
+        return result
+
+    midpoint = len(stages) // 2
+    groups = [
+        {stage.name for stage in stages[:midpoint]},
+        {stage.name for stage in stages[midpoint:]},
+    ]
+    alternatives = []
+    plans: list[tuple[set[str], list[dict[str, object]]]] = []
+    for group_index, eligible_names in enumerate(groups, start=1):
+        selected, trace = run_greedy(eligible_names)
+        plans.append((selected, trace))
+        alternative = make_result(
+            selected,
+            trace,
+            f"O({len(stages)}*({len(stages)}+{len(edges)}))",
+        )
+        alternatives.append(
             {
-                "stage": best.name,
-                "cost": best.cost,
-                "critical_path": critical_path,
-                "duration_before": current_duration,
-                "duration_after": new_duration,
+                "half": group_index,
+                "eligible_stages": sorted(eligible_names),
+                "selected": alternative["selected"],
+                "total_cost": alternative["total_cost"],
+                "duration": alternative["duration"],
             }
         )
-    final_duration, final_path = _critical_path(stages, edges, selected)
-    return {
-        "selected": sorted(selected),
-        "total_cost": budget - remaining,
-        "duration": final_duration,
-        "critical_path": final_path,
-        "trace": trace,
-        "complexity": f"O({len(stages)}*({len(stages)}+{len(edges)}))",
-    }
+    selected, trace = min(
+        plans,
+        key=lambda plan: (
+            critical_path_duration(stages, edges, plan[0]),
+            sum(by_name[name].cost for name in plan[0]),
+            tuple(sorted(plan[0])),
+        ),
+    )
+    result = make_result(
+        selected,
+        trace,
+        f"O(2*n*(n+m)) for two halves, n={len(stages)}, m={len(edges)}",
+    )
+    result["rule"] = 3
+    result["competing_plans"] = alternatives
+    return result

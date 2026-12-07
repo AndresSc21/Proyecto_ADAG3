@@ -1,0 +1,4263 @@
+﻿{
+  "name": "variante_4",
+  "source": "variantes_prueba\\variante_4.json",
+  "elapsed_seconds": 0.0007551999997303938,
+  "acceleration": {
+    "selected": [
+      "E01",
+      "E03",
+      "E04",
+      "E07",
+      "E09",
+      "E10"
+    ],
+    "total_cost": 24,
+    "reduction": 34,
+    "duration": 77,
+    "trace": [
+      {
+        "stage": "E01",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E01",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E01",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E01",
+        "budget": 3,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 4,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 5,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 6,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 7,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 8,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 9,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 10,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 11,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 12,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 13,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 14,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 15,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 16,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 17,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 18,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 19,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 20,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 21,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 22,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 23,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E01",
+        "budget": 24,
+        "without": 0,
+        "with": 4,
+        "selected": true,
+        "best": 4
+      },
+      {
+        "stage": "E02",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E02",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E02",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E02",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E02",
+        "budget": 4,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E02",
+        "budget": 5,
+        "without": 4,
+        "with": 6,
+        "selected": true,
+        "best": 6
+      },
+      {
+        "stage": "E02",
+        "budget": 6,
+        "without": 4,
+        "with": 6,
+        "selected": true,
+        "best": 6
+      },
+      {
+        "stage": "E02",
+        "budget": 7,
+        "without": 4,
+        "with": 6,
+        "selected": true,
+        "best": 6
+      },
+      {
+        "stage": "E02",
+        "budget": 8,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 9,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 10,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 11,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 12,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 13,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 14,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 15,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 16,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 17,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 18,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 19,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 20,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 21,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 22,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 23,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E02",
+        "budget": 24,
+        "without": 4,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E03",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E03",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E03",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E03",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E03",
+        "budget": 4,
+        "without": 4,
+        "with": 5,
+        "selected": true,
+        "best": 5
+      },
+      {
+        "stage": "E03",
+        "budget": 5,
+        "without": 6,
+        "with": 5,
+        "selected": false,
+        "best": 6
+      },
+      {
+        "stage": "E03",
+        "budget": 6,
+        "without": 6,
+        "with": 5,
+        "selected": false,
+        "best": 6
+      },
+      {
+        "stage": "E03",
+        "budget": 7,
+        "without": 6,
+        "with": 9,
+        "selected": true,
+        "best": 9
+      },
+      {
+        "stage": "E03",
+        "budget": 8,
+        "without": 10,
+        "with": 9,
+        "selected": false,
+        "best": 10
+      },
+      {
+        "stage": "E03",
+        "budget": 9,
+        "without": 10,
+        "with": 11,
+        "selected": true,
+        "best": 11
+      },
+      {
+        "stage": "E03",
+        "budget": 10,
+        "without": 10,
+        "with": 11,
+        "selected": true,
+        "best": 11
+      },
+      {
+        "stage": "E03",
+        "budget": 11,
+        "without": 10,
+        "with": 11,
+        "selected": true,
+        "best": 11
+      },
+      {
+        "stage": "E03",
+        "budget": 12,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 13,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 14,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 15,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 16,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 17,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 18,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 19,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 20,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 21,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 22,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 23,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E03",
+        "budget": 24,
+        "without": 10,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E04",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E04",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E04",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E04",
+        "budget": 3,
+        "without": 4,
+        "with": 3,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E04",
+        "budget": 4,
+        "without": 5,
+        "with": 3,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E04",
+        "budget": 5,
+        "without": 6,
+        "with": 3,
+        "selected": false,
+        "best": 6
+      },
+      {
+        "stage": "E04",
+        "budget": 6,
+        "without": 6,
+        "with": 7,
+        "selected": true,
+        "best": 7
+      },
+      {
+        "stage": "E04",
+        "budget": 7,
+        "without": 9,
+        "with": 8,
+        "selected": false,
+        "best": 9
+      },
+      {
+        "stage": "E04",
+        "budget": 8,
+        "without": 10,
+        "with": 9,
+        "selected": false,
+        "best": 10
+      },
+      {
+        "stage": "E04",
+        "budget": 9,
+        "without": 11,
+        "with": 9,
+        "selected": false,
+        "best": 11
+      },
+      {
+        "stage": "E04",
+        "budget": 10,
+        "without": 11,
+        "with": 12,
+        "selected": true,
+        "best": 12
+      },
+      {
+        "stage": "E04",
+        "budget": 11,
+        "without": 11,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E04",
+        "budget": 12,
+        "without": 15,
+        "with": 14,
+        "selected": false,
+        "best": 15
+      },
+      {
+        "stage": "E04",
+        "budget": 13,
+        "without": 15,
+        "with": 14,
+        "selected": false,
+        "best": 15
+      },
+      {
+        "stage": "E04",
+        "budget": 14,
+        "without": 15,
+        "with": 14,
+        "selected": false,
+        "best": 15
+      },
+      {
+        "stage": "E04",
+        "budget": 15,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 16,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 17,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 18,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 19,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 20,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 21,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 22,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 23,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E04",
+        "budget": 24,
+        "without": 15,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E05",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E05",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E05",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E05",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E05",
+        "budget": 4,
+        "without": 5,
+        "with": -1,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E05",
+        "budget": 5,
+        "without": 6,
+        "with": -1,
+        "selected": false,
+        "best": 6
+      },
+      {
+        "stage": "E05",
+        "budget": 6,
+        "without": 7,
+        "with": 7,
+        "selected": true,
+        "best": 7
+      },
+      {
+        "stage": "E05",
+        "budget": 7,
+        "without": 9,
+        "with": 7,
+        "selected": false,
+        "best": 9
+      },
+      {
+        "stage": "E05",
+        "budget": 8,
+        "without": 10,
+        "with": 7,
+        "selected": false,
+        "best": 10
+      },
+      {
+        "stage": "E05",
+        "budget": 9,
+        "without": 11,
+        "with": 11,
+        "selected": true,
+        "best": 11
+      },
+      {
+        "stage": "E05",
+        "budget": 10,
+        "without": 12,
+        "with": 12,
+        "selected": true,
+        "best": 12
+      },
+      {
+        "stage": "E05",
+        "budget": 11,
+        "without": 13,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E05",
+        "budget": 12,
+        "without": 15,
+        "with": 14,
+        "selected": false,
+        "best": 15
+      },
+      {
+        "stage": "E05",
+        "budget": 13,
+        "without": 15,
+        "with": 16,
+        "selected": true,
+        "best": 16
+      },
+      {
+        "stage": "E05",
+        "budget": 14,
+        "without": 15,
+        "with": 17,
+        "selected": true,
+        "best": 17
+      },
+      {
+        "stage": "E05",
+        "budget": 15,
+        "without": 18,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E05",
+        "budget": 16,
+        "without": 18,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E05",
+        "budget": 17,
+        "without": 18,
+        "with": 20,
+        "selected": true,
+        "best": 20
+      },
+      {
+        "stage": "E05",
+        "budget": 18,
+        "without": 18,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E05",
+        "budget": 19,
+        "without": 18,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E05",
+        "budget": 20,
+        "without": 18,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E05",
+        "budget": 21,
+        "without": 18,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E05",
+        "budget": 22,
+        "without": 18,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E05",
+        "budget": 23,
+        "without": 18,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E05",
+        "budget": 24,
+        "without": 18,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E06",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E06",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E06",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E06",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E06",
+        "budget": 4,
+        "without": 5,
+        "with": 4,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E06",
+        "budget": 5,
+        "without": 6,
+        "with": 4,
+        "selected": false,
+        "best": 6
+      },
+      {
+        "stage": "E06",
+        "budget": 6,
+        "without": 7,
+        "with": 4,
+        "selected": false,
+        "best": 7
+      },
+      {
+        "stage": "E06",
+        "budget": 7,
+        "without": 9,
+        "with": 8,
+        "selected": false,
+        "best": 9
+      },
+      {
+        "stage": "E06",
+        "budget": 8,
+        "without": 10,
+        "with": 9,
+        "selected": false,
+        "best": 10
+      },
+      {
+        "stage": "E06",
+        "budget": 9,
+        "without": 11,
+        "with": 10,
+        "selected": false,
+        "best": 11
+      },
+      {
+        "stage": "E06",
+        "budget": 10,
+        "without": 12,
+        "with": 11,
+        "selected": false,
+        "best": 12
+      },
+      {
+        "stage": "E06",
+        "budget": 11,
+        "without": 13,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E06",
+        "budget": 12,
+        "without": 15,
+        "with": 14,
+        "selected": false,
+        "best": 15
+      },
+      {
+        "stage": "E06",
+        "budget": 13,
+        "without": 16,
+        "with": 15,
+        "selected": false,
+        "best": 16
+      },
+      {
+        "stage": "E06",
+        "budget": 14,
+        "without": 17,
+        "with": 16,
+        "selected": false,
+        "best": 17
+      },
+      {
+        "stage": "E06",
+        "budget": 15,
+        "without": 18,
+        "with": 17,
+        "selected": false,
+        "best": 18
+      },
+      {
+        "stage": "E06",
+        "budget": 16,
+        "without": 19,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E06",
+        "budget": 17,
+        "without": 20,
+        "with": 20,
+        "selected": true,
+        "best": 20
+      },
+      {
+        "stage": "E06",
+        "budget": 18,
+        "without": 22,
+        "with": 21,
+        "selected": false,
+        "best": 22
+      },
+      {
+        "stage": "E06",
+        "budget": 19,
+        "without": 22,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E06",
+        "budget": 20,
+        "without": 22,
+        "with": 23,
+        "selected": true,
+        "best": 23
+      },
+      {
+        "stage": "E06",
+        "budget": 21,
+        "without": 25,
+        "with": 24,
+        "selected": false,
+        "best": 25
+      },
+      {
+        "stage": "E06",
+        "budget": 22,
+        "without": 25,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E06",
+        "budget": 23,
+        "without": 25,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E06",
+        "budget": 24,
+        "without": 25,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E07",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E07",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E07",
+        "budget": 2,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E07",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E07",
+        "budget": 4,
+        "without": 5,
+        "with": -1,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E07",
+        "budget": 5,
+        "without": 6,
+        "with": 8,
+        "selected": true,
+        "best": 8
+      },
+      {
+        "stage": "E07",
+        "budget": 6,
+        "without": 7,
+        "with": 8,
+        "selected": true,
+        "best": 8
+      },
+      {
+        "stage": "E07",
+        "budget": 7,
+        "without": 9,
+        "with": 8,
+        "selected": false,
+        "best": 9
+      },
+      {
+        "stage": "E07",
+        "budget": 8,
+        "without": 10,
+        "with": 12,
+        "selected": true,
+        "best": 12
+      },
+      {
+        "stage": "E07",
+        "budget": 9,
+        "without": 11,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E07",
+        "budget": 10,
+        "without": 12,
+        "with": 14,
+        "selected": true,
+        "best": 14
+      },
+      {
+        "stage": "E07",
+        "budget": 11,
+        "without": 13,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E07",
+        "budget": 12,
+        "without": 15,
+        "with": 17,
+        "selected": true,
+        "best": 17
+      },
+      {
+        "stage": "E07",
+        "budget": 13,
+        "without": 16,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E07",
+        "budget": 14,
+        "without": 17,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E07",
+        "budget": 15,
+        "without": 18,
+        "with": 20,
+        "selected": true,
+        "best": 20
+      },
+      {
+        "stage": "E07",
+        "budget": 16,
+        "without": 19,
+        "with": 21,
+        "selected": true,
+        "best": 21
+      },
+      {
+        "stage": "E07",
+        "budget": 17,
+        "without": 20,
+        "with": 23,
+        "selected": true,
+        "best": 23
+      },
+      {
+        "stage": "E07",
+        "budget": 18,
+        "without": 22,
+        "with": 24,
+        "selected": true,
+        "best": 24
+      },
+      {
+        "stage": "E07",
+        "budget": 19,
+        "without": 22,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E07",
+        "budget": 20,
+        "without": 23,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E07",
+        "budget": 21,
+        "without": 25,
+        "with": 27,
+        "selected": true,
+        "best": 27
+      },
+      {
+        "stage": "E07",
+        "budget": 22,
+        "without": 26,
+        "with": 28,
+        "selected": true,
+        "best": 28
+      },
+      {
+        "stage": "E07",
+        "budget": 23,
+        "without": 26,
+        "with": 30,
+        "selected": true,
+        "best": 30
+      },
+      {
+        "stage": "E07",
+        "budget": 24,
+        "without": 26,
+        "with": 30,
+        "selected": true,
+        "best": 30
+      },
+      {
+        "stage": "E08",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E08",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E08",
+        "budget": 2,
+        "without": 0,
+        "with": 2,
+        "selected": true,
+        "best": 2
+      },
+      {
+        "stage": "E08",
+        "budget": 3,
+        "without": 4,
+        "with": 2,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E08",
+        "budget": 4,
+        "without": 5,
+        "with": 2,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E08",
+        "budget": 5,
+        "without": 8,
+        "with": 6,
+        "selected": false,
+        "best": 8
+      },
+      {
+        "stage": "E08",
+        "budget": 6,
+        "without": 8,
+        "with": 7,
+        "selected": false,
+        "best": 8
+      },
+      {
+        "stage": "E08",
+        "budget": 7,
+        "without": 9,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E08",
+        "budget": 8,
+        "without": 12,
+        "with": 10,
+        "selected": false,
+        "best": 12
+      },
+      {
+        "stage": "E08",
+        "budget": 9,
+        "without": 13,
+        "with": 11,
+        "selected": false,
+        "best": 13
+      },
+      {
+        "stage": "E08",
+        "budget": 10,
+        "without": 14,
+        "with": 14,
+        "selected": true,
+        "best": 14
+      },
+      {
+        "stage": "E08",
+        "budget": 11,
+        "without": 15,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E08",
+        "budget": 12,
+        "without": 17,
+        "with": 16,
+        "selected": false,
+        "best": 17
+      },
+      {
+        "stage": "E08",
+        "budget": 13,
+        "without": 18,
+        "with": 17,
+        "selected": false,
+        "best": 18
+      },
+      {
+        "stage": "E08",
+        "budget": 14,
+        "without": 19,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E08",
+        "budget": 15,
+        "without": 20,
+        "with": 20,
+        "selected": true,
+        "best": 20
+      },
+      {
+        "stage": "E08",
+        "budget": 16,
+        "without": 21,
+        "with": 21,
+        "selected": true,
+        "best": 21
+      },
+      {
+        "stage": "E08",
+        "budget": 17,
+        "without": 23,
+        "with": 22,
+        "selected": false,
+        "best": 23
+      },
+      {
+        "stage": "E08",
+        "budget": 18,
+        "without": 24,
+        "with": 23,
+        "selected": false,
+        "best": 24
+      },
+      {
+        "stage": "E08",
+        "budget": 19,
+        "without": 25,
+        "with": 25,
+        "selected": true,
+        "best": 25
+      },
+      {
+        "stage": "E08",
+        "budget": 20,
+        "without": 26,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E08",
+        "budget": 21,
+        "without": 27,
+        "with": 27,
+        "selected": true,
+        "best": 27
+      },
+      {
+        "stage": "E08",
+        "budget": 22,
+        "without": 28,
+        "with": 28,
+        "selected": true,
+        "best": 28
+      },
+      {
+        "stage": "E08",
+        "budget": 23,
+        "without": 30,
+        "with": 29,
+        "selected": false,
+        "best": 30
+      },
+      {
+        "stage": "E08",
+        "budget": 24,
+        "without": 30,
+        "with": 30,
+        "selected": true,
+        "best": 30
+      },
+      {
+        "stage": "E09",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E09",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E09",
+        "budget": 2,
+        "without": 2,
+        "with": -1,
+        "selected": false,
+        "best": 2
+      },
+      {
+        "stage": "E09",
+        "budget": 3,
+        "without": 4,
+        "with": -1,
+        "selected": false,
+        "best": 4
+      },
+      {
+        "stage": "E09",
+        "budget": 4,
+        "without": 5,
+        "with": -1,
+        "selected": false,
+        "best": 5
+      },
+      {
+        "stage": "E09",
+        "budget": 5,
+        "without": 8,
+        "with": -1,
+        "selected": false,
+        "best": 8
+      },
+      {
+        "stage": "E09",
+        "budget": 6,
+        "without": 8,
+        "with": 9,
+        "selected": true,
+        "best": 9
+      },
+      {
+        "stage": "E09",
+        "budget": 7,
+        "without": 10,
+        "with": 9,
+        "selected": false,
+        "best": 10
+      },
+      {
+        "stage": "E09",
+        "budget": 8,
+        "without": 12,
+        "with": 11,
+        "selected": false,
+        "best": 12
+      },
+      {
+        "stage": "E09",
+        "budget": 9,
+        "without": 13,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E09",
+        "budget": 10,
+        "without": 14,
+        "with": 14,
+        "selected": true,
+        "best": 14
+      },
+      {
+        "stage": "E09",
+        "budget": 11,
+        "without": 15,
+        "with": 17,
+        "selected": true,
+        "best": 17
+      },
+      {
+        "stage": "E09",
+        "budget": 12,
+        "without": 17,
+        "with": 17,
+        "selected": true,
+        "best": 17
+      },
+      {
+        "stage": "E09",
+        "budget": 13,
+        "without": 18,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E09",
+        "budget": 14,
+        "without": 19,
+        "with": 21,
+        "selected": true,
+        "best": 21
+      },
+      {
+        "stage": "E09",
+        "budget": 15,
+        "without": 20,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E09",
+        "budget": 16,
+        "without": 21,
+        "with": 23,
+        "selected": true,
+        "best": 23
+      },
+      {
+        "stage": "E09",
+        "budget": 17,
+        "without": 23,
+        "with": 24,
+        "selected": true,
+        "best": 24
+      },
+      {
+        "stage": "E09",
+        "budget": 18,
+        "without": 24,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E09",
+        "budget": 19,
+        "without": 25,
+        "with": 27,
+        "selected": true,
+        "best": 27
+      },
+      {
+        "stage": "E09",
+        "budget": 20,
+        "without": 26,
+        "with": 28,
+        "selected": true,
+        "best": 28
+      },
+      {
+        "stage": "E09",
+        "budget": 21,
+        "without": 27,
+        "with": 29,
+        "selected": true,
+        "best": 29
+      },
+      {
+        "stage": "E09",
+        "budget": 22,
+        "without": 28,
+        "with": 30,
+        "selected": true,
+        "best": 30
+      },
+      {
+        "stage": "E09",
+        "budget": 23,
+        "without": 30,
+        "with": 32,
+        "selected": true,
+        "best": 32
+      },
+      {
+        "stage": "E09",
+        "budget": 24,
+        "without": 30,
+        "with": 33,
+        "selected": true,
+        "best": 33
+      },
+      {
+        "stage": "E10",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E10",
+        "budget": 1,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E10",
+        "budget": 2,
+        "without": 2,
+        "with": -1,
+        "selected": false,
+        "best": 2
+      },
+      {
+        "stage": "E10",
+        "budget": 3,
+        "without": 4,
+        "with": 5,
+        "selected": true,
+        "best": 5
+      },
+      {
+        "stage": "E10",
+        "budget": 4,
+        "without": 5,
+        "with": 5,
+        "selected": true,
+        "best": 5
+      },
+      {
+        "stage": "E10",
+        "budget": 5,
+        "without": 8,
+        "with": 7,
+        "selected": false,
+        "best": 8
+      },
+      {
+        "stage": "E10",
+        "budget": 6,
+        "without": 9,
+        "with": 9,
+        "selected": true,
+        "best": 9
+      },
+      {
+        "stage": "E10",
+        "budget": 7,
+        "without": 10,
+        "with": 10,
+        "selected": true,
+        "best": 10
+      },
+      {
+        "stage": "E10",
+        "budget": 8,
+        "without": 12,
+        "with": 13,
+        "selected": true,
+        "best": 13
+      },
+      {
+        "stage": "E10",
+        "budget": 9,
+        "without": 13,
+        "with": 14,
+        "selected": true,
+        "best": 14
+      },
+      {
+        "stage": "E10",
+        "budget": 10,
+        "without": 14,
+        "with": 15,
+        "selected": true,
+        "best": 15
+      },
+      {
+        "stage": "E10",
+        "budget": 11,
+        "without": 17,
+        "with": 17,
+        "selected": true,
+        "best": 17
+      },
+      {
+        "stage": "E10",
+        "budget": 12,
+        "without": 17,
+        "with": 18,
+        "selected": true,
+        "best": 18
+      },
+      {
+        "stage": "E10",
+        "budget": 13,
+        "without": 19,
+        "with": 19,
+        "selected": true,
+        "best": 19
+      },
+      {
+        "stage": "E10",
+        "budget": 14,
+        "without": 21,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E10",
+        "budget": 15,
+        "without": 22,
+        "with": 22,
+        "selected": true,
+        "best": 22
+      },
+      {
+        "stage": "E10",
+        "budget": 16,
+        "without": 23,
+        "with": 24,
+        "selected": true,
+        "best": 24
+      },
+      {
+        "stage": "E10",
+        "budget": 17,
+        "without": 24,
+        "with": 26,
+        "selected": true,
+        "best": 26
+      },
+      {
+        "stage": "E10",
+        "budget": 18,
+        "without": 26,
+        "with": 27,
+        "selected": true,
+        "best": 27
+      },
+      {
+        "stage": "E10",
+        "budget": 19,
+        "without": 27,
+        "with": 28,
+        "selected": true,
+        "best": 28
+      },
+      {
+        "stage": "E10",
+        "budget": 20,
+        "without": 28,
+        "with": 29,
+        "selected": true,
+        "best": 29
+      },
+      {
+        "stage": "E10",
+        "budget": 21,
+        "without": 29,
+        "with": 31,
+        "selected": true,
+        "best": 31
+      },
+      {
+        "stage": "E10",
+        "budget": 22,
+        "without": 30,
+        "with": 32,
+        "selected": true,
+        "best": 32
+      },
+      {
+        "stage": "E10",
+        "budget": 23,
+        "without": 32,
+        "with": 33,
+        "selected": true,
+        "best": 33
+      },
+      {
+        "stage": "E10",
+        "budget": 24,
+        "without": 33,
+        "with": 34,
+        "selected": true,
+        "best": 34
+      }
+    ],
+    "dp_last_row": [
+      0,
+      0,
+      2,
+      5,
+      5,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      22,
+      22,
+      24,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34
+    ],
+    "complexity": "O(10*24)"
+  },
+  "audit": {
+    "selected": [
+      "E10_completa"
+    ],
+    "total_cost": 1,
+    "covered": [
+      "R1"
+    ],
+    "trace": [
+      {
+        "interaction": "E10_completa",
+        "marginal_risks": [
+          "R1"
+        ],
+        "cost": 1,
+        "covered_after": [
+          "R1"
+        ]
+      }
+    ],
+    "feasible": true,
+    "approximation_bound": "H_1 <= 1 + ln(1)"
+  },
+  "weighted_audit": {
+    "selected": [
+      "E01_completa"
+    ],
+    "covered": [
+      "R1"
+    ],
+    "total_cost": 1,
+    "trace": [
+      {
+        "interaction": "E01_completa",
+        "marginal_risks": [
+          "R1"
+        ],
+        "cost": 1,
+        "cost_per_new_risk": 1.0,
+        "covered_after": [
+          "R1"
+        ]
+      }
+    ],
+    "feasible": true,
+    "approximation_bound": "H_1 <= 1 + ln(1)"
+  },
+  "combined_budget": {
+    "feasible": true,
+    "audit": {
+      "selected": [
+        "E01_completa"
+      ],
+      "covered": [
+        "R1"
+      ],
+      "total_cost": 1,
+      "feasible": true,
+      "complexity": "O(10*2^1)"
+    },
+    "acceleration": {
+      "selected": [
+        "E02",
+        "E03",
+        "E07",
+        "E09",
+        "E10"
+      ],
+      "total_cost": 23,
+      "reduction": 33,
+      "duration": 78,
+      "trace": [
+        {
+          "stage": "E01",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E01",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E01",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E01",
+          "budget": 3,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 4,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 5,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 6,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 7,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 8,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 9,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 10,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 11,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 12,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 13,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 14,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 15,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 16,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 17,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 18,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 19,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 20,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 21,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 22,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E01",
+          "budget": 23,
+          "without": 0,
+          "with": 4,
+          "selected": true,
+          "best": 4
+        },
+        {
+          "stage": "E02",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E02",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E02",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E02",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E02",
+          "budget": 4,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E02",
+          "budget": 5,
+          "without": 4,
+          "with": 6,
+          "selected": true,
+          "best": 6
+        },
+        {
+          "stage": "E02",
+          "budget": 6,
+          "without": 4,
+          "with": 6,
+          "selected": true,
+          "best": 6
+        },
+        {
+          "stage": "E02",
+          "budget": 7,
+          "without": 4,
+          "with": 6,
+          "selected": true,
+          "best": 6
+        },
+        {
+          "stage": "E02",
+          "budget": 8,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 9,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 10,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 11,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 12,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 13,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 14,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 15,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 16,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 17,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 18,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 19,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 20,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 21,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 22,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E02",
+          "budget": 23,
+          "without": 4,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E03",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E03",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E03",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E03",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E03",
+          "budget": 4,
+          "without": 4,
+          "with": 5,
+          "selected": true,
+          "best": 5
+        },
+        {
+          "stage": "E03",
+          "budget": 5,
+          "without": 6,
+          "with": 5,
+          "selected": false,
+          "best": 6
+        },
+        {
+          "stage": "E03",
+          "budget": 6,
+          "without": 6,
+          "with": 5,
+          "selected": false,
+          "best": 6
+        },
+        {
+          "stage": "E03",
+          "budget": 7,
+          "without": 6,
+          "with": 9,
+          "selected": true,
+          "best": 9
+        },
+        {
+          "stage": "E03",
+          "budget": 8,
+          "without": 10,
+          "with": 9,
+          "selected": false,
+          "best": 10
+        },
+        {
+          "stage": "E03",
+          "budget": 9,
+          "without": 10,
+          "with": 11,
+          "selected": true,
+          "best": 11
+        },
+        {
+          "stage": "E03",
+          "budget": 10,
+          "without": 10,
+          "with": 11,
+          "selected": true,
+          "best": 11
+        },
+        {
+          "stage": "E03",
+          "budget": 11,
+          "without": 10,
+          "with": 11,
+          "selected": true,
+          "best": 11
+        },
+        {
+          "stage": "E03",
+          "budget": 12,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 13,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 14,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 15,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 16,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 17,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 18,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 19,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 20,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 21,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 22,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E03",
+          "budget": 23,
+          "without": 10,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E04",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E04",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E04",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E04",
+          "budget": 3,
+          "without": 4,
+          "with": 3,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E04",
+          "budget": 4,
+          "without": 5,
+          "with": 3,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E04",
+          "budget": 5,
+          "without": 6,
+          "with": 3,
+          "selected": false,
+          "best": 6
+        },
+        {
+          "stage": "E04",
+          "budget": 6,
+          "without": 6,
+          "with": 7,
+          "selected": true,
+          "best": 7
+        },
+        {
+          "stage": "E04",
+          "budget": 7,
+          "without": 9,
+          "with": 8,
+          "selected": false,
+          "best": 9
+        },
+        {
+          "stage": "E04",
+          "budget": 8,
+          "without": 10,
+          "with": 9,
+          "selected": false,
+          "best": 10
+        },
+        {
+          "stage": "E04",
+          "budget": 9,
+          "without": 11,
+          "with": 9,
+          "selected": false,
+          "best": 11
+        },
+        {
+          "stage": "E04",
+          "budget": 10,
+          "without": 11,
+          "with": 12,
+          "selected": true,
+          "best": 12
+        },
+        {
+          "stage": "E04",
+          "budget": 11,
+          "without": 11,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E04",
+          "budget": 12,
+          "without": 15,
+          "with": 14,
+          "selected": false,
+          "best": 15
+        },
+        {
+          "stage": "E04",
+          "budget": 13,
+          "without": 15,
+          "with": 14,
+          "selected": false,
+          "best": 15
+        },
+        {
+          "stage": "E04",
+          "budget": 14,
+          "without": 15,
+          "with": 14,
+          "selected": false,
+          "best": 15
+        },
+        {
+          "stage": "E04",
+          "budget": 15,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 16,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 17,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 18,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 19,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 20,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 21,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 22,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E04",
+          "budget": 23,
+          "without": 15,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E05",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E05",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E05",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E05",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E05",
+          "budget": 4,
+          "without": 5,
+          "with": -1,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E05",
+          "budget": 5,
+          "without": 6,
+          "with": -1,
+          "selected": false,
+          "best": 6
+        },
+        {
+          "stage": "E05",
+          "budget": 6,
+          "without": 7,
+          "with": 7,
+          "selected": true,
+          "best": 7
+        },
+        {
+          "stage": "E05",
+          "budget": 7,
+          "without": 9,
+          "with": 7,
+          "selected": false,
+          "best": 9
+        },
+        {
+          "stage": "E05",
+          "budget": 8,
+          "without": 10,
+          "with": 7,
+          "selected": false,
+          "best": 10
+        },
+        {
+          "stage": "E05",
+          "budget": 9,
+          "without": 11,
+          "with": 11,
+          "selected": true,
+          "best": 11
+        },
+        {
+          "stage": "E05",
+          "budget": 10,
+          "without": 12,
+          "with": 12,
+          "selected": true,
+          "best": 12
+        },
+        {
+          "stage": "E05",
+          "budget": 11,
+          "without": 13,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E05",
+          "budget": 12,
+          "without": 15,
+          "with": 14,
+          "selected": false,
+          "best": 15
+        },
+        {
+          "stage": "E05",
+          "budget": 13,
+          "without": 15,
+          "with": 16,
+          "selected": true,
+          "best": 16
+        },
+        {
+          "stage": "E05",
+          "budget": 14,
+          "without": 15,
+          "with": 17,
+          "selected": true,
+          "best": 17
+        },
+        {
+          "stage": "E05",
+          "budget": 15,
+          "without": 18,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E05",
+          "budget": 16,
+          "without": 18,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E05",
+          "budget": 17,
+          "without": 18,
+          "with": 20,
+          "selected": true,
+          "best": 20
+        },
+        {
+          "stage": "E05",
+          "budget": 18,
+          "without": 18,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E05",
+          "budget": 19,
+          "without": 18,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E05",
+          "budget": 20,
+          "without": 18,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E05",
+          "budget": 21,
+          "without": 18,
+          "with": 25,
+          "selected": true,
+          "best": 25
+        },
+        {
+          "stage": "E05",
+          "budget": 22,
+          "without": 18,
+          "with": 25,
+          "selected": true,
+          "best": 25
+        },
+        {
+          "stage": "E05",
+          "budget": 23,
+          "without": 18,
+          "with": 25,
+          "selected": true,
+          "best": 25
+        },
+        {
+          "stage": "E06",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E06",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E06",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E06",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E06",
+          "budget": 4,
+          "without": 5,
+          "with": 4,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E06",
+          "budget": 5,
+          "without": 6,
+          "with": 4,
+          "selected": false,
+          "best": 6
+        },
+        {
+          "stage": "E06",
+          "budget": 6,
+          "without": 7,
+          "with": 4,
+          "selected": false,
+          "best": 7
+        },
+        {
+          "stage": "E06",
+          "budget": 7,
+          "without": 9,
+          "with": 8,
+          "selected": false,
+          "best": 9
+        },
+        {
+          "stage": "E06",
+          "budget": 8,
+          "without": 10,
+          "with": 9,
+          "selected": false,
+          "best": 10
+        },
+        {
+          "stage": "E06",
+          "budget": 9,
+          "without": 11,
+          "with": 10,
+          "selected": false,
+          "best": 11
+        },
+        {
+          "stage": "E06",
+          "budget": 10,
+          "without": 12,
+          "with": 11,
+          "selected": false,
+          "best": 12
+        },
+        {
+          "stage": "E06",
+          "budget": 11,
+          "without": 13,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E06",
+          "budget": 12,
+          "without": 15,
+          "with": 14,
+          "selected": false,
+          "best": 15
+        },
+        {
+          "stage": "E06",
+          "budget": 13,
+          "without": 16,
+          "with": 15,
+          "selected": false,
+          "best": 16
+        },
+        {
+          "stage": "E06",
+          "budget": 14,
+          "without": 17,
+          "with": 16,
+          "selected": false,
+          "best": 17
+        },
+        {
+          "stage": "E06",
+          "budget": 15,
+          "without": 18,
+          "with": 17,
+          "selected": false,
+          "best": 18
+        },
+        {
+          "stage": "E06",
+          "budget": 16,
+          "without": 19,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E06",
+          "budget": 17,
+          "without": 20,
+          "with": 20,
+          "selected": true,
+          "best": 20
+        },
+        {
+          "stage": "E06",
+          "budget": 18,
+          "without": 22,
+          "with": 21,
+          "selected": false,
+          "best": 22
+        },
+        {
+          "stage": "E06",
+          "budget": 19,
+          "without": 22,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E06",
+          "budget": 20,
+          "without": 22,
+          "with": 23,
+          "selected": true,
+          "best": 23
+        },
+        {
+          "stage": "E06",
+          "budget": 21,
+          "without": 25,
+          "with": 24,
+          "selected": false,
+          "best": 25
+        },
+        {
+          "stage": "E06",
+          "budget": 22,
+          "without": 25,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E06",
+          "budget": 23,
+          "without": 25,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E07",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E07",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E07",
+          "budget": 2,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E07",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E07",
+          "budget": 4,
+          "without": 5,
+          "with": -1,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E07",
+          "budget": 5,
+          "without": 6,
+          "with": 8,
+          "selected": true,
+          "best": 8
+        },
+        {
+          "stage": "E07",
+          "budget": 6,
+          "without": 7,
+          "with": 8,
+          "selected": true,
+          "best": 8
+        },
+        {
+          "stage": "E07",
+          "budget": 7,
+          "without": 9,
+          "with": 8,
+          "selected": false,
+          "best": 9
+        },
+        {
+          "stage": "E07",
+          "budget": 8,
+          "without": 10,
+          "with": 12,
+          "selected": true,
+          "best": 12
+        },
+        {
+          "stage": "E07",
+          "budget": 9,
+          "without": 11,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E07",
+          "budget": 10,
+          "without": 12,
+          "with": 14,
+          "selected": true,
+          "best": 14
+        },
+        {
+          "stage": "E07",
+          "budget": 11,
+          "without": 13,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E07",
+          "budget": 12,
+          "without": 15,
+          "with": 17,
+          "selected": true,
+          "best": 17
+        },
+        {
+          "stage": "E07",
+          "budget": 13,
+          "without": 16,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E07",
+          "budget": 14,
+          "without": 17,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E07",
+          "budget": 15,
+          "without": 18,
+          "with": 20,
+          "selected": true,
+          "best": 20
+        },
+        {
+          "stage": "E07",
+          "budget": 16,
+          "without": 19,
+          "with": 21,
+          "selected": true,
+          "best": 21
+        },
+        {
+          "stage": "E07",
+          "budget": 17,
+          "without": 20,
+          "with": 23,
+          "selected": true,
+          "best": 23
+        },
+        {
+          "stage": "E07",
+          "budget": 18,
+          "without": 22,
+          "with": 24,
+          "selected": true,
+          "best": 24
+        },
+        {
+          "stage": "E07",
+          "budget": 19,
+          "without": 22,
+          "with": 25,
+          "selected": true,
+          "best": 25
+        },
+        {
+          "stage": "E07",
+          "budget": 20,
+          "without": 23,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E07",
+          "budget": 21,
+          "without": 25,
+          "with": 27,
+          "selected": true,
+          "best": 27
+        },
+        {
+          "stage": "E07",
+          "budget": 22,
+          "without": 26,
+          "with": 28,
+          "selected": true,
+          "best": 28
+        },
+        {
+          "stage": "E07",
+          "budget": 23,
+          "without": 26,
+          "with": 30,
+          "selected": true,
+          "best": 30
+        },
+        {
+          "stage": "E08",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E08",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E08",
+          "budget": 2,
+          "without": 0,
+          "with": 2,
+          "selected": true,
+          "best": 2
+        },
+        {
+          "stage": "E08",
+          "budget": 3,
+          "without": 4,
+          "with": 2,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E08",
+          "budget": 4,
+          "without": 5,
+          "with": 2,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E08",
+          "budget": 5,
+          "without": 8,
+          "with": 6,
+          "selected": false,
+          "best": 8
+        },
+        {
+          "stage": "E08",
+          "budget": 6,
+          "without": 8,
+          "with": 7,
+          "selected": false,
+          "best": 8
+        },
+        {
+          "stage": "E08",
+          "budget": 7,
+          "without": 9,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E08",
+          "budget": 8,
+          "without": 12,
+          "with": 10,
+          "selected": false,
+          "best": 12
+        },
+        {
+          "stage": "E08",
+          "budget": 9,
+          "without": 13,
+          "with": 11,
+          "selected": false,
+          "best": 13
+        },
+        {
+          "stage": "E08",
+          "budget": 10,
+          "without": 14,
+          "with": 14,
+          "selected": true,
+          "best": 14
+        },
+        {
+          "stage": "E08",
+          "budget": 11,
+          "without": 15,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E08",
+          "budget": 12,
+          "without": 17,
+          "with": 16,
+          "selected": false,
+          "best": 17
+        },
+        {
+          "stage": "E08",
+          "budget": 13,
+          "without": 18,
+          "with": 17,
+          "selected": false,
+          "best": 18
+        },
+        {
+          "stage": "E08",
+          "budget": 14,
+          "without": 19,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E08",
+          "budget": 15,
+          "without": 20,
+          "with": 20,
+          "selected": true,
+          "best": 20
+        },
+        {
+          "stage": "E08",
+          "budget": 16,
+          "without": 21,
+          "with": 21,
+          "selected": true,
+          "best": 21
+        },
+        {
+          "stage": "E08",
+          "budget": 17,
+          "without": 23,
+          "with": 22,
+          "selected": false,
+          "best": 23
+        },
+        {
+          "stage": "E08",
+          "budget": 18,
+          "without": 24,
+          "with": 23,
+          "selected": false,
+          "best": 24
+        },
+        {
+          "stage": "E08",
+          "budget": 19,
+          "without": 25,
+          "with": 25,
+          "selected": true,
+          "best": 25
+        },
+        {
+          "stage": "E08",
+          "budget": 20,
+          "without": 26,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E08",
+          "budget": 21,
+          "without": 27,
+          "with": 27,
+          "selected": true,
+          "best": 27
+        },
+        {
+          "stage": "E08",
+          "budget": 22,
+          "without": 28,
+          "with": 28,
+          "selected": true,
+          "best": 28
+        },
+        {
+          "stage": "E08",
+          "budget": 23,
+          "without": 30,
+          "with": 29,
+          "selected": false,
+          "best": 30
+        },
+        {
+          "stage": "E09",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E09",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E09",
+          "budget": 2,
+          "without": 2,
+          "with": -1,
+          "selected": false,
+          "best": 2
+        },
+        {
+          "stage": "E09",
+          "budget": 3,
+          "without": 4,
+          "with": -1,
+          "selected": false,
+          "best": 4
+        },
+        {
+          "stage": "E09",
+          "budget": 4,
+          "without": 5,
+          "with": -1,
+          "selected": false,
+          "best": 5
+        },
+        {
+          "stage": "E09",
+          "budget": 5,
+          "without": 8,
+          "with": -1,
+          "selected": false,
+          "best": 8
+        },
+        {
+          "stage": "E09",
+          "budget": 6,
+          "without": 8,
+          "with": 9,
+          "selected": true,
+          "best": 9
+        },
+        {
+          "stage": "E09",
+          "budget": 7,
+          "without": 10,
+          "with": 9,
+          "selected": false,
+          "best": 10
+        },
+        {
+          "stage": "E09",
+          "budget": 8,
+          "without": 12,
+          "with": 11,
+          "selected": false,
+          "best": 12
+        },
+        {
+          "stage": "E09",
+          "budget": 9,
+          "without": 13,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E09",
+          "budget": 10,
+          "without": 14,
+          "with": 14,
+          "selected": true,
+          "best": 14
+        },
+        {
+          "stage": "E09",
+          "budget": 11,
+          "without": 15,
+          "with": 17,
+          "selected": true,
+          "best": 17
+        },
+        {
+          "stage": "E09",
+          "budget": 12,
+          "without": 17,
+          "with": 17,
+          "selected": true,
+          "best": 17
+        },
+        {
+          "stage": "E09",
+          "budget": 13,
+          "without": 18,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E09",
+          "budget": 14,
+          "without": 19,
+          "with": 21,
+          "selected": true,
+          "best": 21
+        },
+        {
+          "stage": "E09",
+          "budget": 15,
+          "without": 20,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E09",
+          "budget": 16,
+          "without": 21,
+          "with": 23,
+          "selected": true,
+          "best": 23
+        },
+        {
+          "stage": "E09",
+          "budget": 17,
+          "without": 23,
+          "with": 24,
+          "selected": true,
+          "best": 24
+        },
+        {
+          "stage": "E09",
+          "budget": 18,
+          "without": 24,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E09",
+          "budget": 19,
+          "without": 25,
+          "with": 27,
+          "selected": true,
+          "best": 27
+        },
+        {
+          "stage": "E09",
+          "budget": 20,
+          "without": 26,
+          "with": 28,
+          "selected": true,
+          "best": 28
+        },
+        {
+          "stage": "E09",
+          "budget": 21,
+          "without": 27,
+          "with": 29,
+          "selected": true,
+          "best": 29
+        },
+        {
+          "stage": "E09",
+          "budget": 22,
+          "without": 28,
+          "with": 30,
+          "selected": true,
+          "best": 30
+        },
+        {
+          "stage": "E09",
+          "budget": 23,
+          "without": 30,
+          "with": 32,
+          "selected": true,
+          "best": 32
+        },
+        {
+          "stage": "E10",
+          "budget": 0,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E10",
+          "budget": 1,
+          "without": 0,
+          "with": -1,
+          "selected": false,
+          "best": 0
+        },
+        {
+          "stage": "E10",
+          "budget": 2,
+          "without": 2,
+          "with": -1,
+          "selected": false,
+          "best": 2
+        },
+        {
+          "stage": "E10",
+          "budget": 3,
+          "without": 4,
+          "with": 5,
+          "selected": true,
+          "best": 5
+        },
+        {
+          "stage": "E10",
+          "budget": 4,
+          "without": 5,
+          "with": 5,
+          "selected": true,
+          "best": 5
+        },
+        {
+          "stage": "E10",
+          "budget": 5,
+          "without": 8,
+          "with": 7,
+          "selected": false,
+          "best": 8
+        },
+        {
+          "stage": "E10",
+          "budget": 6,
+          "without": 9,
+          "with": 9,
+          "selected": true,
+          "best": 9
+        },
+        {
+          "stage": "E10",
+          "budget": 7,
+          "without": 10,
+          "with": 10,
+          "selected": true,
+          "best": 10
+        },
+        {
+          "stage": "E10",
+          "budget": 8,
+          "without": 12,
+          "with": 13,
+          "selected": true,
+          "best": 13
+        },
+        {
+          "stage": "E10",
+          "budget": 9,
+          "without": 13,
+          "with": 14,
+          "selected": true,
+          "best": 14
+        },
+        {
+          "stage": "E10",
+          "budget": 10,
+          "without": 14,
+          "with": 15,
+          "selected": true,
+          "best": 15
+        },
+        {
+          "stage": "E10",
+          "budget": 11,
+          "without": 17,
+          "with": 17,
+          "selected": true,
+          "best": 17
+        },
+        {
+          "stage": "E10",
+          "budget": 12,
+          "without": 17,
+          "with": 18,
+          "selected": true,
+          "best": 18
+        },
+        {
+          "stage": "E10",
+          "budget": 13,
+          "without": 19,
+          "with": 19,
+          "selected": true,
+          "best": 19
+        },
+        {
+          "stage": "E10",
+          "budget": 14,
+          "without": 21,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E10",
+          "budget": 15,
+          "without": 22,
+          "with": 22,
+          "selected": true,
+          "best": 22
+        },
+        {
+          "stage": "E10",
+          "budget": 16,
+          "without": 23,
+          "with": 24,
+          "selected": true,
+          "best": 24
+        },
+        {
+          "stage": "E10",
+          "budget": 17,
+          "without": 24,
+          "with": 26,
+          "selected": true,
+          "best": 26
+        },
+        {
+          "stage": "E10",
+          "budget": 18,
+          "without": 26,
+          "with": 27,
+          "selected": true,
+          "best": 27
+        },
+        {
+          "stage": "E10",
+          "budget": 19,
+          "without": 27,
+          "with": 28,
+          "selected": true,
+          "best": 28
+        },
+        {
+          "stage": "E10",
+          "budget": 20,
+          "without": 28,
+          "with": 29,
+          "selected": true,
+          "best": 29
+        },
+        {
+          "stage": "E10",
+          "budget": 21,
+          "without": 29,
+          "with": 31,
+          "selected": true,
+          "best": 31
+        },
+        {
+          "stage": "E10",
+          "budget": 22,
+          "without": 30,
+          "with": 32,
+          "selected": true,
+          "best": 32
+        },
+        {
+          "stage": "E10",
+          "budget": 23,
+          "without": 32,
+          "with": 33,
+          "selected": true,
+          "best": 33
+        }
+      ],
+      "dp_last_row": [
+        0,
+        0,
+        2,
+        5,
+        5,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        22,
+        22,
+        24,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33
+      ],
+      "complexity": "O(10*23)"
+    },
+    "total_cost": 24,
+    "remaining_budget": 23,
+    "dp_last_row": [
+      0,
+      0,
+      2,
+      5,
+      5,
+      8,
+      9,
+      10,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      22,
+      22,
+      24,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34
+    ],
+    "greedy_audit_cost": 1,
+    "loss_vs_greedy": 0
+  },
+  "verification": {
+    "acceleration_budget_respected": true,
+    "combined_budget_respected": true,
+    "audit_covers_all_risks": true,
+    "weighted_audit_covers_all_risks": true
+  },
+  "dag": {
+    "exact": {
+      "selected": [
+        "E01",
+        "E05",
+        "E07",
+        "E09",
+        "E10"
+      ],
+      "total_cost": 23,
+      "duration": 49,
+      "critical_path": [
+        "E01",
+        "E02",
+        "E04",
+        "E06",
+        "E08",
+        "E10"
+      ],
+      "feasible": true,
+      "complexity": "O(2^10*(10+16))"
+    },
+    "greedy": {
+      "selected": [
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "total_cost": 20,
+      "duration": 53,
+      "critical_path": [
+        "E01",
+        "E02",
+        "E05",
+        "E06",
+        "E09",
+        "E10"
+      ],
+      "trace": [
+        {
+          "stage": "E10",
+          "cost": 3,
+          "critical_path": [
+            "E01",
+            "E02",
+            "E05",
+            "E07",
+            "E09",
+            "E10"
+          ],
+          "duration_before": 75,
+          "duration_after": 70
+        },
+        {
+          "stage": "E07",
+          "cost": 5,
+          "critical_path": [
+            "E01",
+            "E02",
+            "E05",
+            "E07",
+            "E09",
+            "E10"
+          ],
+          "duration_before": 70,
+          "duration_after": 66
+        },
+        {
+          "stage": "E09",
+          "cost": 6,
+          "critical_path": [
+            "E01",
+            "E02",
+            "E05",
+            "E06",
+            "E09",
+            "E10"
+          ],
+          "duration_before": 66,
+          "duration_after": 58
+        },
+        {
+          "stage": "E06",
+          "cost": 4,
+          "critical_path": [
+            "E01",
+            "E02",
+            "E05",
+            "E06",
+            "E08",
+            "E10"
+          ],
+          "duration_before": 58,
+          "duration_after": 54
+        },
+        {
+          "stage": "E08",
+          "cost": 2,
+          "critical_path": [
+            "E01",
+            "E02",
+            "E05",
+            "E06",
+            "E08",
+            "E10"
+          ],
+          "duration_before": 54,
+          "duration_after": 53
+        }
+      ],
+      "complexity": "O(2*n*(n+m)) for two halves, n=10, m=16",
+      "rule": 3,
+      "competing_plans": [
+        {
+          "half": 1,
+          "eligible_stages": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05"
+          ],
+          "selected": [
+            "E01",
+            "E02",
+            "E03",
+            "E04",
+            "E05"
+          ],
+          "total_cost": 21,
+          "duration": 58
+        },
+        {
+          "half": 2,
+          "eligible_stages": [
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10"
+          ],
+          "selected": [
+            "E06",
+            "E07",
+            "E08",
+            "E09",
+            "E10"
+          ],
+          "total_cost": 20,
+          "duration": 53
+        }
+      ]
+    }
+  }
+}

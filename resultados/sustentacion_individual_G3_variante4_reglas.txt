@@ -1,0 +1,40 @@
+SUSTENTACION INDIVIDUAL - G3 / RUTA / PARALELO
+Integrante: ANDRES FELIPE SALAZAR
+Dato: variantes_prueba/variante_4.json
+Se ejecutaron las tres reglas indicadas por la profesora.
+
+REGLA 1
+Heuristica: {E01, E06, E07, E08, E09, E10} | costo: 23 | duracion: 49
+Optimo exacto: {E01, E05, E07, E09, E10} | costo: 23 | duracion: 49
+Traza de selecciones:
+1: acelera E10 | costo 3 | duracion 75 -> 70
+2: acelera E07 | costo 5 | duracion 70 -> 66
+3: acelera E09 | costo 6 | duracion 66 -> 58
+4: acelera E01 | costo 3 | duracion 58 -> 54
+5: acelera E02 | costo 5 | duracion 54 -> 53
+6: acelera E08 | costo 2 | duracion 53 -> 52
+7: intercambio E02 por E06 | duracion 52 -> 49
+
+REGLA 2
+Heuristica: {E01, E05, E07, E09, E10} | costo: 23 | duracion: 49
+Optimo exacto: {E01, E05, E07, E09, E10} | costo: 23 | duracion: 49
+Traza de selecciones:
+1: acelera E07 | costo 5 | duracion 75 -> 71
+2: acelera E09 | costo 6 | duracion 71 -> 63
+3: acelera E10 | costo 3 | duracion 63 -> 58
+4: acelera E01 | costo 3 | duracion 58 -> 54
+5: acelera E05 | costo 6 | duracion 54 -> 49
+Ancho de busqueda: 2
+
+REGLA 3
+Heuristica: {E06, E07, E08, E09, E10} | costo: 20 | duracion: 53
+Optimo exacto: {E01, E05, E07, E09, E10} | costo: 23 | duracion: 49
+Traza de selecciones:
+1: acelera E10 | costo 3 | duracion 75 -> 70
+2: acelera E07 | costo 5 | duracion 70 -> 66
+3: acelera E09 | costo 6 | duracion 66 -> 58
+4: acelera E06 | costo 4 | duracion 58 -> 54
+5: acelera E08 | costo 2 | duracion 54 -> 53
+Planes por mitad:
+  Mitad 1: etapas=E01,E02,E03,E04,E05 | seleccion=E01,E02,E03,E04,E05 | costo=21 | duracion=58
+  Mitad 2: etapas=E06,E07,E08,E09,E10 | seleccion=E06,E07,E08,E09,E10 | costo=20 | duracion=53

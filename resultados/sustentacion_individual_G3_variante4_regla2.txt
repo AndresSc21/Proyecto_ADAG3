@@ -1,0 +1,14 @@
+SUSTENTACION INDIVIDUAL - G3 / RUTA / PARALELO
+Integrante: ANDRES FELIPE SALAZAR
+Variante: variante_4.json | Presupuesto B=24
+Regla individual: 2
+
+Heuristica: {E01, E05, E07, E09, E10} | costo=23 | duracion=49
+Optimo exacto: {E01, E05, E07, E09, E10} | costo=23 | duracion=49
+Traza:
+1: acelera E07 | costo 5 | duracion 75 -> 71
+2: acelera E09 | costo 6 | duracion 71 -> 63
+3: acelera E10 | costo 3 | duracion 63 -> 58
+4: acelera E01 | costo 3 | duracion 58 -> 54
+5: acelera E05 | costo 6 | duracion 54 -> 49
+Ancho de busqueda: 2

@@ -51,6 +51,14 @@ python scripts/run_case.py data/casos_profesora/caso_01.json |
   Set-Content -Encoding utf8 resultados/caso_01.json
 ```
 
+Para ejecutar una de las reglas individuales de la heurística DAG:
+
+```powershell
+python scripts/run_case.py data/casos_profesora/caso_01.json --dag-rule 1
+```
+
+`--dag-rule` acepta `1`, `2` o `3`; si se omite, se conserva la heurística base.
+
 La salida incluye el resultado y la traza exigida por la guía: estados de programación dinámica, etapas aceleradas, costos, ganancias marginales y cobertura de auditoría.
 
 Para ejecutar todos los casos y guardar una evidencia consolidada:
