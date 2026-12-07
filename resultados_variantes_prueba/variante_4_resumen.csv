@@ -1,0 +1,5 @@
+seccion,seleccionados,costo,reduccion,duracion,factible,perdida_reduccion_vs_voraz
+Aceleracion,"E01, E03, E04, E07, E09, E10",24,34,77,True,N/A
+Auditoria voraz,E10_completa,1,N/A,N/A,True,N/A
+Auditoria ponderada,E01_completa,1,N/A,N/A,True,N/A
+Presupuesto conjunto,"Auditoria: E01_completa | Aceleracion: E02, E03, E07, E09, E10",24,33,78,True,0

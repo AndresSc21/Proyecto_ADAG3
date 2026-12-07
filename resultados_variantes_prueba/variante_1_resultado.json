@@ -1,0 +1,325 @@
+{
+  "name": "variante_1",
+  "source": "variantes_prueba\\variante_1.json",
+  "elapsed_seconds": 0.00028050000037183054,
+  "acceleration": {
+    "selected": [],
+    "total_cost": 0,
+    "reduction": 0,
+    "duration": 90,
+    "trace": [
+      {
+        "stage": "E01",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E02",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E03",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E04",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E05",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E06",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E07",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E08",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E09",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      },
+      {
+        "stage": "E10",
+        "budget": 0,
+        "without": 0,
+        "with": -1,
+        "selected": false,
+        "best": 0
+      }
+    ],
+    "dp_last_row": [
+      0
+    ],
+    "complexity": "O(10*0)"
+  },
+  "audit": {
+    "selected": [
+      "E03_completa",
+      "E10_completa",
+      "E01_completa",
+      "E09_completa"
+    ],
+    "total_cost": 16,
+    "covered": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "trace": [
+      {
+        "interaction": "E03_completa",
+        "marginal_risks": [
+          "R3",
+          "R5",
+          "R6"
+        ],
+        "cost": 3,
+        "covered_after": [
+          "R3",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "interaction": "E10_completa",
+        "marginal_risks": [
+          "R4",
+          "R8"
+        ],
+        "cost": 4,
+        "covered_after": [
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R8"
+        ]
+      },
+      {
+        "interaction": "E01_completa",
+        "marginal_risks": [
+          "R1",
+          "R2"
+        ],
+        "cost": 4,
+        "covered_after": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R8"
+        ]
+      },
+      {
+        "interaction": "E09_completa",
+        "marginal_risks": [
+          "R7"
+        ],
+        "cost": 5,
+        "covered_after": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ]
+      }
+    ],
+    "feasible": true,
+    "approximation_bound": "H_3 <= 1 + ln(8)"
+  },
+  "weighted_audit": {
+    "selected": [
+      "E05_completa",
+      "E01_completa",
+      "E06_completa"
+    ],
+    "covered": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8"
+    ],
+    "total_cost": 13,
+    "trace": [
+      {
+        "interaction": "E05_completa",
+        "marginal_risks": [
+          "R4",
+          "R5"
+        ],
+        "cost": 2,
+        "cost_per_new_risk": 1.0,
+        "covered_after": [
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "interaction": "E01_completa",
+        "marginal_risks": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "cost": 4,
+        "cost_per_new_risk": 1.3333333333333333,
+        "covered_after": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "interaction": "E06_completa",
+        "marginal_risks": [
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "cost": 7,
+        "cost_per_new_risk": 2.3333333333333335,
+        "covered_after": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ]
+      }
+    ],
+    "feasible": true,
+    "approximation_bound": "H_3 <= 1 + ln(8)"
+  },
+  "combined_budget": {
+    "feasible": false,
+    "audit": {
+      "selected": [
+        "E01_completa",
+        "E05_completa",
+        "E06_completa"
+      ],
+      "covered": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "total_cost": 13,
+      "feasible": true,
+      "complexity": "O(10*2^8)"
+    },
+    "reason": "No hay presupuesto suficiente para una cobertura completa."
+  },
+  "verification": {
+    "acceleration_budget_respected": true,
+    "combined_budget_respected": false,
+    "audit_covers_all_risks": true,
+    "weighted_audit_covers_all_risks": true
+  },
+  "dag": {
+    "exact": {
+      "selected": [],
+      "total_cost": 0,
+      "duration": 90,
+      "critical_path": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "feasible": true,
+      "complexity": "O(2^10*(10+9))"
+    },
+    "greedy": {
+      "selected": [],
+      "total_cost": 0,
+      "duration": 90,
+      "critical_path": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ],
+      "trace": [],
+      "complexity": "O(10*(10+9))"
+    }
+  }
+}

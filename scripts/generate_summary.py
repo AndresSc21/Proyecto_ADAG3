@@ -16,6 +16,25 @@ def main() -> None:
     data = json.loads(Path(args.input).read_text(encoding="utf-8-sig"))
     acceleration = data["acceleration"]
     combined = data["combined_budget"]
+    combined_feasible = combined.get("feasible", False)
+    if combined_feasible:
+        combined_selected = (
+            "Auditoria: "
+            + ", ".join(combined["audit"]["selected"])
+            + " | Aceleracion: "
+            + ", ".join(combined["acceleration"]["selected"])
+        )
+        combined_cost = combined["total_cost"]
+        combined_reduction = combined["acceleration"]["reduction"]
+        combined_duration = combined["acceleration"]["duration"]
+        combined_loss = combined.get("loss_vs_greedy")
+    else:
+        reason = combined.get("reason", "Presupuesto insuficiente")
+        combined_selected = f"No factible: {reason}"
+        combined_cost = "N/A"
+        combined_reduction = "N/A"
+        combined_duration = "N/A"
+        combined_loss = "N/A"
     rows = [
         {
             "seccion": "Aceleracion",
@@ -43,17 +62,12 @@ def main() -> None:
         },
         {
             "seccion": "Presupuesto conjunto",
-            "seleccionados": (
-                "Auditoria: "
-                + ", ".join(combined["audit"]["selected"])
-                + " | Aceleracion: "
-                + ", ".join(combined["acceleration"]["selected"])
-            ),
-            "costo": combined["total_cost"],
-            "reduccion": combined["acceleration"]["reduction"],
-            "duracion": combined["acceleration"]["duration"],
+            "seleccionados": combined_selected,
+            "costo": combined_cost,
+            "reduccion": combined_reduction,
+            "duracion": combined_duration,
             "factible": data["verification"]["combined_budget_respected"],
-            "perdida_reduccion_vs_voraz": combined.get("loss_vs_greedy"),
+            "perdida_reduccion_vs_voraz": combined_loss,
         },
     ]
     for row in rows[:-1]:
