@@ -185,10 +185,6 @@ hardware distinto como si fueran una prueba de complejidad formal.
   restante.
 - `critical_path_duration`: ruta crítica de un DAG en orden topológico.
 - `dag_exact` y `dag_greedy`: solución exacta y heurística para el DAG.
-- `dag_greedy(..., rule=1|2|3)`: ejecuta, respectivamente, mejora iterativa
-  por intercambio sobre la ruta crítica, búsqueda de ancho 2 siguiendo las dos
-  mejores candidatas, o dos corridas restringidas a mitades de etapas. Si se
-  omite `rule`, conserva la heurística base.
 - `run_case.py`: adaptador JSON, sin alterar los algoritmos.
 
 ## Variantes adicionales
@@ -198,11 +194,6 @@ aristas se expresan como pares `[origen, destino]`; `run_case.py` reporta la
 solución exacta por enumeración y la heurística que recalcula la ruta crítica.
 La salida normal incluye además `combined_budget`, que calcula la cobertura
 ponderada exacta y usa el presupuesto sobrante para acelerar.
-Para la sustentación individual de Paralelo, `dag_greedy` acepta `rule=1`,
-`rule=2` o `rule=3`; cada resultado incluye la traza de selecciones. La regla 2
-indica `beam_width`, y la regla 3 incluye `competing_plans` con la selección,
-costo y duración de cada mitad. La llamada sin `rule` mantiene el comportamiento
-original.
 
 `validate_greedy.py` compara el número de interacciones del voraz con el
 óptimo por fuerza bruta en instancias pequeñas. La enumeración es evidencia

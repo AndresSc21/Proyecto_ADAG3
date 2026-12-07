@@ -1,4 +1,3 @@
-import argparse
 import json
 import sys
 import time
@@ -77,7 +76,7 @@ def _jsonable(value: object) -> object:
     return value
 
 
-def build_result(path: str, dag_rule: int | None = None) -> dict[str, object]:
+def build_result(path: str) -> dict[str, object]:
     data = _load_case(path)
     stages = [Stage(**item) for item in data["stages"]]
     interactions = [
@@ -122,31 +121,16 @@ def build_result(path: str, dag_rule: int | None = None) -> dict[str, object]:
         edges = [tuple(edge) for edge in data["edges"]]
         result["dag"] = {
             "exact": dag_exact(dag_stages, edges, data["budget"]),
-            "greedy": dag_greedy(
-                dag_stages, edges, data["budget"], rule=dag_rule
-            ),
+            "greedy": dag_greedy(dag_stages, edges, data["budget"]),
         }
     return _jsonable(result)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="Ruta del caso JSON")
-    parser.add_argument(
-        "--dag-rule",
-        type=int,
-        choices=(1, 2, 3),
-        help="Regla individual para la heurística DAG",
-    )
-    args = parser.parse_args()
-    print(
-        json.dumps(
-            build_result(args.path, dag_rule=args.dag_rule),
-            indent=2,
-            ensure_ascii=False,
-        )
-    )
+def main(path: str) -> None:
+    print(json.dumps(build_result(path), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) != 2:
+        raise SystemExit("Uso: python scripts/run_case.py ruta/al/caso.json")
+    main(sys.argv[1])

@@ -9,7 +9,6 @@ from src.ruta import (
     audit_optimal_cardinality,
     audit_weighted_cost,
     combined_budget,
-    critical_path_duration,
     dag_exact,
     dag_greedy,
 )
@@ -162,64 +161,6 @@ class RutaTests(unittest.TestCase):
         ]
         greedy_idx = dag_greedy(stages_idx, [("S1", "S0")], 2)
         self.assertEqual(greedy_idx["selected"], ["S1"])
-
-    def test_dag_greedy_rule1_accepts_improving_critical_path_swap(self):
-        stages = [
-            DagStage("S0", 7, 7, 7),
-            DagStage("S1", 18, 5, 6),
-            DagStage("S2", 19, 3, 8),
-        ]
-        edges = [("S0", "S1"), ("S0", "S2")]
-
-        result = dag_greedy(stages, edges, 7, rule=1)
-
-        self.assertEqual(result["rule"], 1)
-        self.assertEqual(result["selected"], ["S0"])
-        self.assertEqual(result["duration"], 19)
-        self.assertEqual(result["total_cost"], 7)
-        self.assertEqual(result["trace"][-1]["action"], "swap")
-        self.assertEqual(result["trace"][-1]["removed_stage"], "S2")
-
-    def test_dag_greedy_rule2_keeps_two_candidate_plans_and_respects_budget(self):
-        stages = [
-            DagStage("S0", 7, 7, 7),
-            DagStage("S1", 18, 5, 6),
-            DagStage("S2", 19, 3, 8),
-        ]
-        edges = [("S0", "S1"), ("S0", "S2")]
-
-        result = dag_greedy(stages, edges, 7, rule=2)
-
-        self.assertEqual(result["rule"], 2)
-        self.assertEqual(result["beam_width"], 2)
-        self.assertLessEqual(result["total_cost"], 7)
-        self.assertEqual(
-            result["duration"],
-            critical_path_duration(stages, edges, set(result["selected"])),
-        )
-
-    def test_dag_greedy_rule3_compares_both_stage_halves(self):
-        stages = [
-            DagStage("S0", 7, 7, 7),
-            DagStage("S1", 18, 5, 6),
-            DagStage("S2", 19, 3, 8),
-        ]
-        edges = [("S0", "S1"), ("S0", "S2")]
-
-        result = dag_greedy(stages, edges, 7, rule=3)
-
-        self.assertEqual(result["rule"], 3)
-        self.assertEqual([plan["half"] for plan in result["competing_plans"]], [1, 2])
-        self.assertEqual(result["competing_plans"][0]["eligible_stages"], ["S0"])
-        self.assertEqual(
-            result["competing_plans"][1]["eligible_stages"], ["S1", "S2"]
-        )
-        self.assertEqual(result["selected"], ["S0"])
-        self.assertEqual(result["duration"], 19)
-
-    def test_dag_greedy_rejects_unknown_individual_rule(self):
-        with self.assertRaises(ValueError):
-            dag_greedy([], [], 0, rule=4)
 
     def test_combined_budget_exposes_dp_last_row_and_loss(self):
         stages = [Stage("S1", 10, 4, 5), Stage("S2", 8, 3, 4)]
