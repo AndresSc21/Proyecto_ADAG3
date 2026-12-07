@@ -307,34 +307,296 @@ def combined_budget(
     interactions: Iterable[Interaction],
     risks: Iterable[str],
     budget: int,
+    rule: int = 1,
 ) -> dict[str, object]:
-    """Resuelve auditoría ponderada exacta y acelera con el presupuesto restante."""
-    audit = audit_weighted_exact(interactions, risks)
+    """Aplica una de las reglas individuales al presupuesto conjunto."""
+    if type(rule) is not int or rule not in (1, 2, 3):
+        raise ValueError("La regla debe ser 1, 2 o 3.")
+    if budget < 0:
+        raise ValueError("El presupuesto no puede ser negativo.")
+
+    stage_list = list(stages)
+    interaction_list = list(interactions)
+    risk_set = set(risks)
+    audit = audit_weighted_exact(interaction_list, risk_set)
     if not audit["feasible"] or audit["total_cost"] > budget:
         return {
             "feasible": False,
             "audit": audit,
+            "rule": rule,
             "reason": "No hay presupuesto suficiente para una cobertura completa.",
         }
-    acceleration = accelerate_exact(stages, budget - audit["total_cost"])
-    full_dp = accelerate_exact(stages, budget)
-    dp_last_row = full_dp.get("dp_last_row")
-    greedy_audit = audit_weighted_cost(interactions, risks)
-    greedy_cost = greedy_audit["total_cost"]
-    if dp_last_row is not None and greedy_cost <= budget:
+
+    full_dp = accelerate_exact(stage_list, budget)
+    dp_last_row = full_dp["dp_last_row"]
+    greedy_audit = audit_weighted_cost(interaction_list, risk_set)
+    greedy_cost = greedy_audit.get("total_cost")
+    if dp_last_row is not None and greedy_cost is not None and greedy_cost <= budget:
         loss_vs_greedy = dp_last_row[budget - audit["total_cost"]] - dp_last_row[budget - greedy_cost]
     else:
         loss_vs_greedy = None
-    return {
-        "feasible": True,
-        "audit": audit,
-        "acceleration": acceleration,
-        "total_cost": audit["total_cost"] + acceleration["total_cost"],
-        "remaining_budget": budget - audit["total_cost"],
-        "dp_last_row": dp_last_row,
-        "greedy_audit_cost": greedy_cost,
-        "loss_vs_greedy": loss_vs_greedy,
-    }
+
+    def make_plan(
+        audit_plan: dict[str, object],
+        acceleration: dict[str, object],
+        selected_stages: list[Stage],
+        details: dict[str, object],
+    ) -> dict[str, object]:
+        reduction = sum(stage.reduction for stage in selected_stages)
+        total_duration = sum(stage.duration for stage in stage_list)
+        acceleration_result = dict(acceleration)
+        acceleration_result.update(
+            {
+                "selected": selected_stages,
+                "total_cost": sum(stage.cost for stage in selected_stages),
+                "reduction": reduction,
+                "duration": total_duration - reduction,
+            }
+        )
+        return {
+            "feasible": True,
+            "rule": rule,
+            "audit": audit_plan,
+            "acceleration": acceleration_result,
+            "total_cost": audit_plan["total_cost"]
+            + acceleration_result["total_cost"],
+            "remaining_budget": budget - audit_plan["total_cost"],
+            "dp_last_row": dp_last_row,
+            "greedy_audit_cost": greedy_cost,
+            "loss_vs_greedy": loss_vs_greedy,
+            "rule_details": details,
+        }
+
+    plans: list[tuple[tuple[object, ...], dict[str, object]]] = []
+
+    if rule == 1:
+        audit_plan = audit
+        initial_audit_plan = "exact"
+        if greedy_audit.get("feasible") and greedy_audit["total_cost"] <= budget:
+            audit_plan = greedy_audit
+            initial_audit_plan = "greedy"
+        acceleration = accelerate_exact(
+            stage_list, budget - audit_plan["total_cost"]
+        )
+        selected_stages = list(acceleration["selected"])
+        current_duration = sum(stage.duration for stage in stage_list) - acceleration[
+            "reduction"
+        ]
+        attempted_stage_swaps = 0
+        attempted_audit_swaps = 0
+        accepted_swaps = 0
+
+        while True:
+            improvements: list[
+                tuple[tuple[object, ...], dict[str, object], dict[str, object]]
+            ] = []
+            selected_names = {stage.name for stage in selected_stages}
+            selected_audit = list(audit_plan["selected"])
+            selected_audit_names = {
+                interaction.name for interaction in selected_audit
+            }
+
+            for removed in selected_stages:
+                for added in stage_list:
+                    if added.name in selected_names:
+                        continue
+                    attempted_stage_swaps += 1
+                    replacement = [
+                        stage for stage in selected_stages if stage.name != removed.name
+                    ] + [added]
+                    replacement_cost = audit_plan["total_cost"] + sum(
+                        stage.cost for stage in replacement
+                    )
+                    reduction = sum(stage.reduction for stage in replacement)
+                    duration = sum(stage.duration for stage in stage_list) - reduction
+                    if replacement_cost <= budget and duration < current_duration:
+                        candidate_acceleration = dict(acceleration)
+                        candidate_acceleration.update(
+                            {
+                                "selected": replacement,
+                                "total_cost": sum(
+                                    stage.cost for stage in replacement
+                                ),
+                                "reduction": reduction,
+                                "duration": duration,
+                            }
+                        )
+                        candidate = make_plan(
+                            audit_plan,
+                            candidate_acceleration,
+                            replacement,
+                            {"accepted_swaps": accepted_swaps + 1},
+                        )
+                        key = (
+                            duration,
+                            replacement_cost,
+                            tuple(sorted(stage.name for stage in replacement)),
+                        )
+                        improvements.append((key, candidate, candidate_acceleration))
+
+            for removed in selected_audit:
+                for added in interaction_list:
+                    if added.name in selected_audit_names:
+                        continue
+                    attempted_audit_swaps += 1
+                    replacement_audit = [
+                        item for item in selected_audit if item.name != removed.name
+                    ] + [added]
+                    covered = set().union(
+                        *(item.risks for item in replacement_audit)
+                    )
+                    if not covered >= risk_set:
+                        continue
+                    replacement_audit_cost = sum(
+                        item.cost for item in replacement_audit
+                    )
+                    if replacement_audit_cost >= audit_plan["total_cost"]:
+                        continue
+                    candidate_audit = dict(audit_plan)
+                    candidate_audit.update(
+                        {
+                            "selected": replacement_audit,
+                            "covered": covered,
+                            "total_cost": replacement_audit_cost,
+                        }
+                    )
+                    candidate_acceleration = accelerate_exact(
+                        stage_list, budget - replacement_audit_cost
+                    )
+                    candidate_duration = candidate_acceleration["duration"]
+                    if candidate_duration < current_duration:
+                        candidate = make_plan(
+                            candidate_audit,
+                            candidate_acceleration,
+                            list(candidate_acceleration["selected"]),
+                            {"accepted_swaps": accepted_swaps + 1},
+                        )
+                        key = (
+                            candidate_duration,
+                            replacement_audit_cost
+                            + candidate_acceleration["total_cost"],
+                            tuple(
+                                sorted(
+                                    stage.name
+                                    for stage in candidate_acceleration["selected"]
+                                )
+                            ),
+                        )
+                        improvements.append(
+                            (key, candidate, candidate_acceleration)
+                        )
+
+            if not improvements:
+                break
+            _, best_plan, best_acceleration = min(
+                improvements, key=lambda item: item[0]
+            )
+            accepted_swaps += 1
+            audit_plan = best_plan["audit"]
+            selected_stages = list(best_acceleration["selected"])
+            acceleration = best_acceleration
+            current_duration = best_acceleration["duration"]
+
+        details = {
+            "initial_audit_plan": initial_audit_plan,
+            "attempted_stage_swaps": attempted_stage_swaps,
+            "attempted_audit_swaps": attempted_audit_swaps,
+            "accepted_swaps": accepted_swaps,
+        }
+        plans.append(
+            (
+                (
+                    current_duration,
+                    audit_plan["total_cost"] + acceleration["total_cost"],
+                    tuple(sorted(stage.name for stage in selected_stages)),
+                ),
+                make_plan(audit_plan, acceleration, selected_stages, details),
+            )
+        )
+    elif rule == 2:
+        audit_plans = [audit]
+        if greedy_audit.get("feasible"):
+            audit_plans.append(greedy_audit)
+        for audit_index, audit_plan in enumerate(audit_plans):
+            audit_cost = audit_plan["total_cost"]
+            if audit_cost > budget:
+                continue
+            acceleration = accelerate_exact(stage_list, budget - audit_cost)
+            selected_stages = list(acceleration["selected"])
+            duration = sum(stage.duration for stage in stage_list) - acceleration[
+                "reduction"
+            ]
+            plans.append(
+                (
+                    (
+                        duration,
+                        audit_cost + acceleration["total_cost"],
+                        tuple(sorted(stage.name for stage in selected_stages)),
+                        audit_index,
+                    ),
+                    make_plan(
+                        audit_plan,
+                        acceleration,
+                        selected_stages,
+                        {
+                            "audit_plans_compared": len(audit_plans),
+                            "selected_audit_plan": (
+                                "exact" if audit_index == 0 else "greedy"
+                            ),
+                        },
+                    ),
+                )
+            )
+    else:
+        split_index = (len(stage_list) + 1) // 2
+        stage_groups = (stage_list[:split_index], stage_list[split_index:])
+        for group_index, group in enumerate(stage_groups):
+            acceleration = accelerate_exact(
+                group, budget - audit["total_cost"]
+            )
+            selected_stages = list(acceleration["selected"])
+            duration = sum(stage.duration for stage in stage_list) - acceleration[
+                "reduction"
+            ]
+            plans.append(
+                (
+                    (
+                        duration,
+                        audit["total_cost"] + acceleration["total_cost"],
+                        tuple(sorted(stage.name for stage in selected_stages)),
+                        group_index,
+                    ),
+                    make_plan(
+                        audit,
+                        acceleration,
+                        selected_stages,
+                        {
+                            "stage_group": group_index + 1,
+                            "stage_groups": [
+                                [stage.name for stage in stage_group]
+                                for stage_group in stage_groups
+                            ],
+                            "candidate_durations": [
+                                sum(stage.duration for stage in stage_list)
+                                - accelerate_exact(
+                                    stage_group,
+                                    budget - audit["total_cost"],
+                                )["reduction"]
+                                for stage_group in stage_groups
+                            ],
+                        },
+                    ),
+                )
+            )
+
+    if not plans:
+        return {
+            "feasible": False,
+            "audit": audit,
+            "rule": rule,
+            "reason": "No hay presupuesto suficiente para una cobertura completa.",
+        }
+    return min(plans, key=lambda item: item[0])[1]
 
 
 def _validate_dag(stages: Sequence[DagStage], edges: Sequence[tuple[str, str]]) -> None:

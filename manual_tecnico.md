@@ -87,6 +87,33 @@ Ejecutar:
 python scripts/run_case.py data/casos_profesora/caso_01.json
 ```
 
+El caso de ejemplo también permite ejecutar explícitamente una regla individual
+de presupuesto conjunto (por defecto se usa la regla 1):
+
+```powershell
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 1
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 2
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 3
+```
+
+Para guardar la salida de cada ejecución como evidencia:
+
+```powershell
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 1 |
+  Set-Content -Encoding utf8 resultados/sustentacion_presupuesto_conjunto_regla_1.json
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 2 |
+  Set-Content -Encoding utf8 resultados/sustentacion_presupuesto_conjunto_regla_2.json
+python scripts/run_case.py entrada_G3_mochila_20_nodos.json --combined-rule 3 |
+  Set-Content -Encoding utf8 resultados/sustentacion_presupuesto_conjunto_regla_3.json
+```
+
+La regla 1 busca intercambios de una etapa acelerada o una interacción auditada
+que reduzcan la duración sin exceder el presupuesto ni perder cobertura. La
+regla 2 compara la cobertura ponderada exacta con la voraz y acelera con el
+saldo de cada plan. La regla 3 divide las etapas en dos mitades, acelera cada
+mitad con el saldo después de auditar y devuelve la duración menor. La salida
+incluye el número de regla y los detalles de la comparación.
+
 La salida se puede redirigir para conservar evidencia:
 
 ```powershell
@@ -117,17 +144,18 @@ La raíz del objeto de salida incluye:
   `covered`, `feasible`, `approximation_bound` y `trace`.
 - `weighted_audit`: selección voraz por costo/cobertura marginal, costo,
   cobertura, factibilidad, cota y traza.
-- `combined_budget`: resultado exacto de cobertura ponderada seguido de
-  aceleración con el saldo. Si no alcanza el presupuesto, contiene
+- `combined_budget`: plan de auditoría y aceleración construido con la regla
+  seleccionada. Si no alcanza el presupuesto, contiene
   `feasible: false`, `audit` y `reason`; si es factible, contiene `audit`,
   `acceleration`, `total_cost`, `remaining_budget`, `greedy_audit_cost`,
-  `loss_vs_greedy` y `dp_last_row`. `loss_vs_greedy` es la reducción que se
-  pierde al reservar el costo de la cobertura voraz en vez del costo óptimo;
-  se calcula consultando la última fila de la DP. Si la cobertura voraz no cabe
-  en el presupuesto, el campo es `null`. `dp_last_row[b]` contiene la máxima
-  reducción de aceleración alcanzable con presupuesto `b`. En `audit` aparecen
-  `selected`, `covered`, `total_cost`, `feasible` y `complexity`; `acceleration`
-  tiene el mismo contrato descrito arriba.
+  `loss_vs_greedy`, `dp_last_row`, `rule` y `rule_details`. `loss_vs_greedy` es
+  la reducción que se pierde al reservar el costo de la cobertura voraz en vez
+  del costo óptimo; se calcula consultando la última fila de la DP. Si la
+  cobertura voraz no cabe en el presupuesto, el campo es `null`.
+  `dp_last_row[b]` contiene la máxima reducción de aceleración alcanzable con
+  presupuesto `b`. En `audit` aparecen `selected`, `covered`, `total_cost`,
+  `feasible` y `complexity`; `acceleration` tiene el mismo contrato descrito
+  arriba.
 - `verification`: booleanos `acceleration_budget_respected`,
   `combined_budget_respected`, `audit_covers_all_risks` y
   `weighted_audit_covers_all_risks`.
@@ -181,8 +209,8 @@ hardware distinto como si fueran una prueba de complejidad formal.
 - `audit_weighted_exact`: cobertura ponderada exacta con programación dinámica
   sobre máscaras de riesgos, usada para calcular el costo mínimo de auditoría
   en el presupuesto conjunto.
-- `combined_budget`: auditoría exacta seguida de aceleración con el presupuesto
-  restante.
+- `combined_budget`: divide el presupuesto según la regla individual 1, 2 o 3;
+  la regla se selecciona con `--combined-rule`.
 - `critical_path_duration`: ruta crítica de un DAG en orden topológico.
 - `dag_exact` y `dag_greedy`: solución exacta y heurística para el DAG.
 - `run_case.py`: adaptador JSON, sin alterar los algoritmos.

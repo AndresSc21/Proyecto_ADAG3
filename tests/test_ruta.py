@@ -180,6 +180,67 @@ class RutaTests(unittest.TestCase):
         )
         self.assertEqual(res["loss_vs_greedy"], expected_loss)
 
+    def test_combined_budget_supports_each_individual_rule(self):
+        stages = [
+            Stage("A", 10, 2, 5),
+            Stage("B", 8, 3, 7),
+            Stage("C", 6, 2, 4),
+            Stage("D", 9, 4, 8),
+        ]
+        interactions = [
+            Interaction("I1", frozenset({"a"}), cost=2),
+            Interaction("I2", frozenset({"b"}), cost=3),
+            Interaction("I3", frozenset({"a", "b"}), cost=6),
+        ]
+        results = {
+            rule: combined_budget(stages, interactions, {"a", "b"}, 9, rule=rule)
+            for rule in (1, 2, 3)
+        }
+
+        for rule, result in results.items():
+            self.assertTrue(result["feasible"])
+            self.assertEqual(result["rule"], rule)
+            self.assertLessEqual(result["total_cost"], 9)
+
+        self.assertIn("attempted_stage_swaps", results[1]["rule_details"])
+        self.assertEqual(results[2]["rule_details"]["audit_plans_compared"], 2)
+        self.assertEqual(results[3]["rule_details"]["stage_group"], 2)
+        self.assertEqual(
+            [stage.name for stage in results[3]["acceleration"]["selected"]],
+            ["D"],
+        )
+
+    def test_combined_budget_rejects_unknown_individual_rule(self):
+        with self.assertRaisesRegex(ValueError, "La regla debe ser 1, 2 o 3"):
+            combined_budget([], [], set(), 0, rule=4)
+
+    def test_combined_budget_rule_one_accepts_improving_audit_swap(self):
+        result = combined_budget(
+            [
+                Stage("S1", 10, 3, 6),
+                Stage("S2", 10, 2, 4),
+            ],
+            [
+                Interaction("I0", frozenset({"a", "d"}), cost=6),
+                Interaction("I1", frozenset({"b"}), cost=4),
+                Interaction("I2", frozenset({"b", "c", "d"}), cost=4),
+                Interaction("I3", frozenset({"b", "c"}), cost=3),
+                Interaction("I4", frozenset({"d"}), cost=6),
+                Interaction("I5", frozenset({"c"}), cost=8),
+            ],
+            {"a", "b", "c", "d"},
+            12,
+            rule=1,
+        )
+
+        self.assertEqual(result["rule_details"]["initial_audit_plan"], "greedy")
+        self.assertEqual(result["rule_details"]["accepted_swaps"], 1)
+        self.assertEqual(result["acceleration"]["duration"], 14)
+        self.assertEqual(
+            [item.name for item in result["audit"]["selected"]],
+            ["I0", "I3"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

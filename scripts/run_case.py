@@ -1,3 +1,4 @@
+import argparse
 import json
 import sys
 import time
@@ -76,7 +77,7 @@ def _jsonable(value: object) -> object:
     return value
 
 
-def build_result(path: str) -> dict[str, object]:
+def build_result(path: str, combined_rule: int = 1) -> dict[str, object]:
     data = _load_case(path)
     stages = [Stage(**item) for item in data["stages"]]
     interactions = [
@@ -93,6 +94,7 @@ def build_result(path: str) -> dict[str, object]:
         interactions,
         risks,
         data.get("combined_budget", data["budget"]),
+        rule=combined_rule,
     )
     elapsed = time.perf_counter() - start
     result = {
@@ -126,11 +128,25 @@ def build_result(path: str) -> dict[str, object]:
     return _jsonable(result)
 
 
-def main(path: str) -> None:
-    print(json.dumps(build_result(path), indent=2, ensure_ascii=False))
+def main(path: str, combined_rule: int = 1) -> None:
+    print(
+        json.dumps(
+            build_result(path, combined_rule),
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Uso: python scripts/run_case.py ruta/al/caso.json")
-    main(sys.argv[1])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("case", help="Ruta del caso JSON")
+    parser.add_argument(
+        "--combined-rule",
+        type=int,
+        choices=(1, 2, 3),
+        default=1,
+        help="Regla individual para presupuesto conjunto (por defecto: 1)",
+    )
+    arguments = parser.parse_args()
+    main(arguments.case, arguments.combined_rule)
